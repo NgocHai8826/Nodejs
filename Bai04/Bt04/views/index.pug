@@ -1,0 +1,150 @@
+extends layout
+
+block content
+  section.hero
+    h1 Ứng Dụng Tính Điểm Học Tập Sinh Viên
+    p Nhập họ tên và các cột điểm thành phần để tự động tính điểm trung bình theo trọng số 20% (Thường xuyên) — 30% (Giữa kỳ) — 50% (Cuối kỳ) và xếp loại học tập.
+
+  .layout-grid
+    .card
+      h2.card-title 📝 Biểu Mẫu Nhập Điểm (POST /calculate)
+
+      if errors && errors.length
+        .alert-error
+          strong ⚠️ Dữ liệu chưa hợp lệ — vui lòng kiểm tra lại:
+          ul
+            each msg in errors
+              li= msg
+
+      form(action="/calculate" method="POST" novalidate)
+        .form-group
+          label(for="fullName") Họ và tên sinh viên *
+          input#fullName.form-control(
+            type="text"
+            name="fullName"
+            placeholder="VD: Hồ Sỹ Ngọc Hải"
+            value=(formData && formData.fullName ? formData.fullName : '')
+          )
+
+        .form-group
+          label(for="subject") Tên môn học (tùy chọn)
+          input#subject.form-control(
+            type="text"
+            name="subject"
+            placeholder="VD: Lập trình Node.js"
+            value=(formData && formData.subject ? formData.subject : '')
+          )
+
+        .score-row
+          .form-group
+            label(for="regularScore")
+              | Điểm thường xuyên *
+              span.weight-tag 20%
+            input#regularScore.form-control(
+              type="text"
+              name="regularScore"
+              placeholder="0 - 10"
+              value=(formData && formData.regularScore !== undefined ? formData.regularScore : '')
+            )
+
+          .form-group
+            label(for="midtermScore")
+              | Điểm giữa kỳ *
+              span.weight-tag 30%
+            input#midtermScore.form-control(
+              type="text"
+              name="midtermScore"
+              placeholder="0 - 10"
+              value=(formData && formData.midtermScore !== undefined ? formData.midtermScore : '')
+            )
+
+          .form-group
+            label(for="finalScore")
+              | Điểm cuối kỳ *
+              span.weight-tag 50%
+            input#finalScore.form-control(
+              type="text"
+              name="finalScore"
+              placeholder="0 - 10"
+              value=(formData && formData.finalScore !== undefined ? formData.finalScore : '')
+            )
+
+        div(style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;")
+          button.btn.btn-primary(type="submit") 📊 Tính điểm & Xếp loại
+          a.btn.btn-outline(href="/") ↺ Nhập lại
+
+    .card
+      h2.card-title 📐 Quy Tắc Tính Điểm & Xếp Loại
+      .formula-box
+        strong Công thức tính điểm trung bình:
+        p(style="margin-top: 6px;") ĐTB = (Thường xuyên × 0.2) + (Giữa kỳ × 0.3) + (Cuối kỳ × 0.5)
+
+      .table-wrap(style="margin-top: 16px;")
+        table.data-table
+          thead
+            tr
+              th Điểm TB (Hệ 10)
+              th Xếp loại
+              th Điểm chữ
+          tbody
+            tr
+              td 9.00 – 10.00
+              td
+                span.rank-badge.rank-excellent(style="font-size: 0.78rem; padding: 3px 10px;") Xuất sắc
+              td A+
+            tr
+              td 8.00 – 8.99
+              td
+                span.rank-badge.rank-good(style="font-size: 0.78rem; padding: 3px 10px;") Giỏi
+              td A
+            tr
+              td 7.00 – 7.99
+              td
+                span.rank-badge.rank-fair(style="font-size: 0.78rem; padding: 3px 10px;") Khá
+              td B
+            tr
+              td 5.00 – 6.99
+              td
+                span.rank-badge.rank-average(style="font-size: 0.78rem; padding: 3px 10px;") Trung bình
+              td C
+            tr
+              td 4.00 – 4.99
+              td
+                span.rank-badge.rank-weak(style="font-size: 0.78rem; padding: 3px 10px;") Yếu
+              td D
+            tr
+              td Dưới 4.00
+              td
+                span.rank-badge.rank-poor(style="font-size: 0.78rem; padding: 3px 10px;") Kém
+              td F
+
+  if history && history.length
+    .card
+      .card-title
+        span 🕒 Lịch Sử Tính Điểm Trong Phiên (#{history.length})
+        form(action="/history/clear" method="POST" style="margin: 0;")
+          button.btn.btn-danger-outline(type="submit") Xóa lịch sử
+      .table-wrap
+        table.data-table
+          thead
+            tr
+              th Họ tên
+              th Môn học
+              th TX (20%)
+              th GK (30%)
+              th CK (50%)
+              th Điểm TB
+              th Xếp loại
+          tbody
+            each item in history
+              tr
+                td
+                  strong= item.fullName
+                td= item.subject
+                td= item.regularScore.toFixed(2)
+                td= item.midtermScore.toFixed(2)
+                td= item.finalScore.toFixed(2)
+                td
+                  strong= item.average.toFixed(2)
+                td
+                  span.rank-badge(class=item.rankClass style="font-size: 0.78rem; padding: 3px 10px;")= item.rankLabel + ' (' + item.letter + ')'

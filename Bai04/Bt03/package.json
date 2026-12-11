@@ -1,0 +1,21 @@
+{
+  "name": "bt03-access-monitoring",
+  "version": "1.0.0",
+  "description": "He thong giam sat truy cap voi Express Middleware - Bai 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "middleware",
+    "logging",
+    "monitoring"
+  ],
+  "author": "Hồ Sỹ Ngọc Hải - CDCNTT18B10",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

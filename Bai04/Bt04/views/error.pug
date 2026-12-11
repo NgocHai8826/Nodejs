@@ -1,0 +1,8 @@
+extends layout
+
+block content
+  section.error-box
+    .error-code= statusCode
+    h2(style="margin-top: 8px;")= errorHeading
+    p(style="color: var(--text-muted); margin: 12px 0 22px;")= errorMessage
+    a.btn.btn-primary(href="/") ← Quay lại trang tính điểm

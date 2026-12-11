@@ -1,0 +1,22 @@
+{
+  "name": "bt04-grade-calculator",
+  "version": "1.0.0",
+  "description": "Ung dung tinh diem hoc tap voi Express, Pug va Middleware xu ly loi - Bai 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "pug",
+    "grade-calculator",
+    "error-middleware"
+  ],
+  "author": "Hồ Sỹ Ngọc Hải - CDCNTT18B10",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "pug": "^3.0.3"
+  }
+}

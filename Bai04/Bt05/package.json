@@ -1,0 +1,22 @@
+{
+  "name": "bt05-library-management-mvc",
+  "version": "1.0.0",
+  "description": "Website quan ly thu vien theo mo hinh MVC voi Express va Handlebars - Bai 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "mvc",
+    "handlebars",
+    "library-management"
+  ],
+  "author": "Hồ Sỹ Ngọc Hải - CDCNTT18B10",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-handlebars": "^7.1.3"
+  }
+}

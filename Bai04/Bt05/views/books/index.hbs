@@ -1,0 +1,113 @@
+<section class="hero">
+  <div>
+    <h1>Hệ Thống Quản Lý Thư Viện (MVC)</h1>
+    <p>Quản lý danh mục đầu sách theo kiến trúc Model — View — Controller với đầy đủ tính năng xem, tìm kiếm, thêm, sửa, xóa và kiểm tra dữ liệu.</p>
+  </div>
+  <a href="/books/new" class="btn btn-white">+ Thêm sách mới</a>
+</section>
+
+{{#if flashMessage}}
+  <div class="alert-success">{{flashMessage}}</div>
+{{/if}}
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Tổng số đầu sách</div>
+    <div class="stat-value">{{stats.totalTitles}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Tổng số bản sách trong kho</div>
+    <div class="stat-value">{{stats.totalCopies}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Số thể loại</div>
+    <div class="stat-value">{{stats.totalCategories}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Đầu sách tạm hết</div>
+    <div class="stat-value" style="color: var(--danger);">{{stats.outOfStock}}</div>
+  </div>
+</section>
+
+<section class="card">
+  <form action="/books" method="GET" class="search-bar">
+    <input
+      type="text"
+      name="q"
+      class="form-control search-input"
+      placeholder="Tìm kiếm theo mã sách, tên sách hoặc tác giả..."
+      value="{{q}}"
+    >
+    <select name="category" class="form-control">
+      <option value="">-- Tất cả thể loại --</option>
+      {{#each categories}}
+        <option value="{{this}}" {{#if (eq ../category this)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+    <button type="submit" class="btn btn-primary">🔎 Tìm kiếm</button>
+    {{#if hasFilter}}
+      <a href="/books" class="btn btn-outline">↺ Đặt lại</a>
+    {{/if}}
+  </form>
+</section>
+
+{{#if books.length}}
+  <section class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+      <h2>📖 Danh Mục Sách ({{books.length}} kết quả)</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th>Mã sách</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Năm XB</th>
+            <th>Số lượng</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each books}}
+            <tr>
+              <td><span class="book-id">{{this.id}}</span></td>
+              <td>
+                <a href="/books/{{this.id}}" style="color: var(--text-main); font-weight: 600; text-decoration: none;">
+                  {{this.title}}
+                </a>
+              </td>
+              <td>{{this.author}}</td>
+              <td><span class="cat-pill">{{this.category}}</span></td>
+              <td>{{this.year}}</td>
+              <td>
+                {{#if (gt this.quantity 0)}}
+                  <span class="stock-ok">Còn {{this.quantity}} cuốn</span>
+                {{else}}
+                  <span class="stock-out">Hết sách (0)</span>
+                {{/if}}
+              </td>
+              <td>
+                <div class="action-group">
+                  <a href="/books/{{this.id}}" class="btn btn-outline btn-sm">Chi tiết</a>
+                  <a href="/books/{{this.id}}/edit" class="btn btn-warning btn-sm">Sửa</a>
+                  <form action="/books/{{this.id}}/delete" method="POST" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sách {{this.id}} - {{this.title}}?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{{else}}
+  <section class="empty-state">
+    <div style="font-size: 3rem; margin-bottom: 10px;">📭</div>
+    <h2>Không tìm thấy quyển sách nào</h2>
+    <p style="color: var(--text-muted); margin: 8px 0 18px;">Không có quyển sách nào khớp với từ khóa hoặc thể loại bạn đã chọn.</p>
+    <a href="/books" class="btn btn-primary">Xem toàn bộ danh sách sách</a>
+  </section>
+{{/if}}

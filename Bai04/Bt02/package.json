@@ -1,0 +1,21 @@
+{
+  "name": "bt02-product-lookup",
+  "version": "1.0.0",
+  "description": "Website tra cuu san pham voi Express Framework - Bai 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "products",
+    "search",
+    "filter"
+  ],
+  "author": "Hồ Sỹ Ngọc Hải - CDCNTT18B10",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,89 @@
+<div style="margin-bottom: 16px;">
+  <a href="/books" style="color: var(--primary); text-decoration: none; font-weight: 600;">← Quay lại danh sách sách</a>
+</div>
+
+<section class="card">
+  <div class="detail-grid">
+    <div class="book-cover">
+      <div class="icon">📘</div>
+      <span class="book-id">{{book.id}}</span>
+      <span class="cat-pill">{{book.category}}</span>
+    </div>
+
+    <div>
+      {{#if (gt book.quantity 0)}}
+        <span class="stock-ok">Còn {{book.quantity}} cuốn trong thư viện</span>
+      {{else}}
+        <span class="stock-out">Tạm hết sách (0 cuốn)</span>
+      {{/if}}
+
+      <h1 style="font-size: 1.7rem; margin: 10px 0 6px;">{{book.title}}</h1>
+
+      <table class="meta-table">
+        <tr>
+          <td>Mã sách</td>
+          <td><strong>{{book.id}}</strong></td>
+        </tr>
+        <tr>
+          <td>Tác giả</td>
+          <td><strong>{{book.author}}</strong></td>
+        </tr>
+        <tr>
+          <td>Thể loại</td>
+          <td>{{book.category}}</td>
+        </tr>
+        <tr>
+          <td>Năm xuất bản</td>
+          <td>{{book.year}}</td>
+        </tr>
+        <tr>
+          <td>Số lượng hiện có</td>
+          <td><strong>{{book.quantity}}</strong> cuốn</td>
+        </tr>
+      </table>
+
+      <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 20px;">
+        <strong>Giới thiệu nội dung:</strong>
+        <p style="margin-top: 6px; color: var(--text-muted);">{{book.description}}</p>
+      </div>
+
+      <div class="action-group">
+        <a href="/books/{{book.id}}/edit" class="btn btn-warning">✏️ Chỉnh sửa sách</a>
+        <form action="/books/{{book.id}}/delete" method="POST" style="display: inline;" onsubmit="return confirm('Xác nhận xóa quyển sách {{book.id}} khỏi thư viện?');">
+          <button type="submit" class="btn btn-danger">🗑️ Xóa sách</button>
+        </form>
+        <a href="/books" class="btn btn-outline">← Danh sách</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{#if relatedBooks.length}}
+  <section class="card">
+    <h2 style="margin-bottom: 14px;">📚 Sách cùng thể loại ({{book.category}})</h2>
+    <div class="table-wrap">
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th>Mã sách</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Năm XB</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each relatedBooks}}
+            <tr>
+              <td><span class="book-id">{{this.id}}</span></td>
+              <td><strong>{{this.title}}</strong></td>
+              <td>{{this.author}}</td>
+              <td>{{this.year}}</td>
+              <td><a href="/books/{{this.id}}" class="btn btn-outline btn-sm">Xem chi tiết →</a></td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{{/if}}

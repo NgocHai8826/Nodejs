@@ -1,0 +1,50 @@
+extends layout
+
+block content
+  .card
+    .result-banner
+      p(style="color: var(--text-muted); font-weight: 600;") KẾT QUẢ HỌC TẬP — #{result.subject}
+      h2(style="margin-top: 4px; font-size: 1.5rem;")= result.fullName
+      .gpa-score= result.average.toFixed(2)
+      div
+        span.rank-badge(class=result.rankClass)= 'Xếp loại: ' + result.rankLabel + ' (' + result.letter + ')'
+      p(style="margin-top: 14px; color: var(--text-muted); max-width: 580px; margin-left: auto; margin-right: auto;")= result.remark
+
+    h3(style="margin-bottom: 12px;") 📊 Chi Tiết Điểm Thành Phần
+    .table-wrap
+      table.data-table
+        thead
+          tr
+            th Thành phần điểm
+            th Trọng số
+            th Điểm đạt được
+            th Điểm quy đổi đóng góp
+        tbody
+          tr
+            td Điểm thường xuyên
+            td 20%
+            td= result.regularScore.toFixed(2)
+            td= result.regularWeighted.toFixed(2)
+          tr
+            td Điểm giữa kỳ
+            td 30%
+            td= result.midtermScore.toFixed(2)
+            td= result.midtermWeighted.toFixed(2)
+          tr
+            td Điểm cuối kỳ
+            td 50%
+            td= result.finalScore.toFixed(2)
+            td= result.finalWeighted.toFixed(2)
+          tr(style="background: #f8fafc; font-weight: 700;")
+            td Tổng điểm trung bình học phần
+            td 100%
+            td —
+            td(style="color: var(--primary); font-size: 1.05rem;")= result.average.toFixed(2)
+
+    .formula-box
+      strong Phép tính chi tiết: 
+      | (#{result.regularScore} × 0.2) + (#{result.midtermScore} × 0.3) + (#{result.finalScore} × 0.5) = 
+      strong #{result.average.toFixed(2)}
+
+    div(style="margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;")
+      a.btn.btn-primary(href="/") ← Tính điểm mới

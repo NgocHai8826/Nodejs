@@ -1,0 +1,28 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'Ứng Dụng Tính Điểm Học Tập'
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header.navbar
+      .nav-container
+        a.nav-brand(href="/")
+          | 🎓 GradeCalc Pug
+          span.badge CDCNTT18B10
+        ul.nav-menu
+          li
+            a.nav-link(href="/" class=(activeNav === 'home' ? 'active' : '')) Tính điểm
+          li
+            a.nav-link(href="/test-error") Thử lỗi 500
+    main.main-wrapper
+      block content
+    footer.footer
+      p
+        strong Hồ Sỹ Ngọc Hải
+        |  · MSSV: 
+        strong CDCNTT18B10
+        |  · Lớp: 
+        strong CĐ-CNTT18B
+      p Bài 4 - Bài tập 04: Ứng dụng tính điểm học tập (Express + Pug + Error Middleware)
