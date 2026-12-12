@@ -32,6 +32,13 @@ Bt05/
 ├── .gitignore                  # Loại trừ node_modules/, .env và tệp log
 ├── controllers/
 │   └── bookController.js       # Điều phối xử lý nghiệp vụ sách (CRUD + Tìm kiếm)
+├── image/                      # Ảnh chụp Terminal & các bước kiểm thử trên localhost
+│   ├── step1-terminal.png
+│   ├── step2-books-list.png
+│   ├── step3-book-detail.png
+│   ├── step4-create-form.png
+│   ├── step5-created-list.png
+│   └── step6-search.png
 ├── middlewares/
 │   ├── errorHandler.js         # Middleware xử lý lỗi 404 và lỗi hệ thống 500
 │   └── logger.js               # Middleware ghi nhật ký truy cập ra Server Logs
@@ -71,8 +78,9 @@ Bt05/
 ## 4. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
 ### Bước 1: Cài đặt thư viện phụ thuộc
-Mở Terminal tại thư mục `Bai04\Bt05` và chạy:
+Mở Terminal tại thư mục gốc `NODEJS` (hoặc di chuyển thẳng vào `Bai04\Bt05`) và chạy các lệnh sau:
 ```powershell
+cd Bai04\Bt05
 npm install
 ```
 
@@ -91,6 +99,8 @@ npm start
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
 
+![Ảnh Terminal khởi chạy máy chủ Bt05 trên localhost](image/step1-terminal.png)
+
 ### Bước 3: Danh sách tuyến đường (Routes) kiểm thử
 | STT | Phương thức | Tuyến đường | Chức năng |
 | :-: | :-: | :--- | :--- |
@@ -102,6 +112,23 @@ npm start
 | 6 | `GET` | `/books/:id/edit` | Nạp dữ liệu cũ lên biểu mẫu chỉnh sửa |
 | 7 | `POST` | `/books/:id/edit` | Kiểm tra hợp lệ và lưu thay đổi thông tin sách |
 | 8 | `POST` | `/books/:id/delete` | Xóa sách khỏi danh sách (có hộp thoại xác nhận trước khi xóa) |
+
+### Bước 4: Hình ảnh chạy từng bước & Kết quả cuối cùng trên máy cá nhân (`localhost`)
+
+1. **Trang danh sách 12 đầu sách & thống kê kho (`GET http://localhost:3000/books`):**
+![Trang danh sách sách trên localhost](image/step2-books-list.png)
+
+2. **Trang chi tiết đầu sách & gợi ý sách cùng thể loại (`GET /books/:id`):**
+![Trang chi tiết sách trên localhost](image/step3-book-detail.png)
+
+3. **Biểu mẫu thêm sách mới (`GET /books/new`):**
+![Trang biểu mẫu thêm sách mới trên localhost](image/step4-create-form.png)
+
+4. **Kết quả sau khi thêm sách mới vào danh sách (`POST /books`):**
+![Danh sách cập nhật sau khi thêm sách mới trên localhost](image/step5-created-list.png)
+
+5. **Kết quả cuối cùng: Tìm kiếm & lọc sách theo từ khóa/thể loại (`GET /books?q=...`):**
+![Kết quả tìm kiếm và lọc sách trên localhost](image/step6-search.png)
 
 ---
 

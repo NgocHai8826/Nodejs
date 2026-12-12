@@ -31,6 +31,13 @@ Xây dựng ứng dụng web tính điểm học phần sinh viên bằng Expres
 ```text
 Bt04/
 ├── .gitignore                # Loại trừ node_modules/, .env và tệp log
+├── image/                    # Ảnh chụp Terminal & các bước chạy kiểm thử trên localhost
+│   ├── step1-terminal.png
+│   ├── step2-form.png
+│   ├── step3-result.png
+│   ├── step4-validation-400.png
+│   ├── step5-error-500.png
+│   └── step6-history.png
 ├── middlewares/
 │   ├── errorHandler.js       # Error-Handling Middleware tập trung (400 / 404 / 500)
 │   └── validateGrade.js      # Middleware kiểm tra hợp lệ họ tên và 3 cột điểm [0..10]
@@ -66,8 +73,9 @@ Bt04/
 ## 5. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
 ### Bước 1: Cài đặt thư viện phụ thuộc
-Mở Terminal tại thư mục `Bai04\Bt04` và chạy:
+Mở Terminal tại thư mục gốc `NODEJS` (hoặc di chuyển thẳng vào `Bai04\Bt04`) và chạy các lệnh sau:
 ```powershell
+cd Bai04\Bt04
 npm install
 ```
 
@@ -86,7 +94,9 @@ npm start
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
 
-### Bước 3: Kịch bản kiểm thử đầy đủ
+![Ảnh Terminal khởi chạy máy chủ Bt04 trên localhost](image/step1-terminal.png)
+
+### Bước 3: Kịch bản kiểm thử đầy đủ trên localhost
 | STT | Tình huống kiểm thử | Phương thức / URL | Mã HTTP | Kết quả mong đợi |
 | :-: | :--- | :--- | :-: | :--- |
 | 1 | Mở trang biểu mẫu nhập điểm | `GET /` | `200` | Hiển thị biểu mẫu nhập điểm + bảng quy tắc xếp loại |
@@ -94,6 +104,23 @@ npm start
 | 3 | Nhập sai (trống họ tên, điểm `12`, `-1`, `abc`) | `POST /calculate` | `400` | `validateGradeMiddleware` → `errorHandler` báo danh sách lỗi và giữ nguyên dữ liệu đã nhập |
 | 4 | Kiểm thử lỗi hệ thống giả lập | `GET /test-error` | `500` | `errorHandler` render trang lỗi `500` thân thiện |
 | 5 | Truy cập đường dẫn không tồn tại | `GET /sai-duong-dan` | `404` | Render trang lỗi `404` kèm nút quay lại |
+
+### Bước 4: Hình ảnh chạy từng bước & Kết quả cuối cùng trên máy cá nhân (`localhost`)
+
+1. **Giao diện biểu mẫu nhập điểm (`GET http://localhost:3000/`):**
+![Trang biểu mẫu nhập điểm trên localhost](image/step2-form.png)
+
+2. **Kết quả tính điểm trung bình & xếp loại hợp lệ (`POST /calculate` — `HTTP 200`):**
+![Trang kết quả tính điểm hợp lệ trên localhost](image/step3-result.png)
+
+3. **Kiểm tra dữ liệu đầu vào không hợp lệ qua `validateGradeMiddleware` (`HTTP 400`):**
+![Thông báo lỗi kiểm tra dữ liệu đầu vào HTTP 400](image/step4-validation-400.png)
+
+4. **Kiểm thử Error-Handling Middleware với lỗi hệ thống (`GET /test-error` — `HTTP 500`):**
+![Trang thông báo lỗi hệ thống HTTP 500](image/step5-error-500.png)
+
+5. **Kết quả cuối cùng trên trang chủ kèm lịch sử tính điểm trong phiên (`localhost`):**
+![Kết quả cuối cùng kèm lịch sử tính điểm trên localhost](image/step6-history.png)
 
 ---
 

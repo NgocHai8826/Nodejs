@@ -32,6 +32,14 @@ Xây dựng hệ thống giám sát lưu lượng truy cập máy chủ web sử
 ```text
 Bt03/
 ├── .gitignore                # Loại trừ node_modules/, .env và tệp log
+├── image/                    # Hình ảnh chạy các bước & nhật ký trên localhost
+│   ├── step1-terminal-logs.png # Terminal khởi chạy & nhật ký Request Logs (200/403/404)
+│   ├── step2-home.png          # Trang chủ tổng quan hệ thống giám sát (/)
+│   ├── step3-news.png          # Trang tin tức công nghệ (/news - 200 OK)
+│   ├── step4-admin-403.png     # Truy cập /admin thiếu mã (403 Forbidden)
+│   ├── step5-admin-200.png     # Truy cập /admin?key=admin123 hợp lệ (200 OK)
+│   ├── step6-404.png           # Trang xử lý đường dẫn sai (404 Not Found)
+│   └── step7-stats.png         # Trang thống kê tổng yêu cầu & Access Logs (/stats)
 ├── middlewares/
 │   ├── authAdmin.js          # Middleware kiểm soát mã truy cập /admin (200 / 403)
 │   ├── counter.js            # Middleware đếm tổng yêu cầu và phân bố theo route
@@ -53,9 +61,10 @@ Bt03/
 
 ## 4. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
-### Bước 1: Cài đặt thư viện phụ thuộc
-Mở Terminal tại thư mục `Bai04\Bt03` và chạy:
+### Bước 1: Di chuyển vào thư mục & cài đặt thư viện phụ thuộc
+Mở Terminal tại thư mục dự án và chạy:
 ```powershell
+cd Bai04\Bt03
 npm install
 ```
 
@@ -64,36 +73,40 @@ npm install
 npm start
 ```
 
-**Kết quả hiển thị trên Terminal:**
-```text
-╔══════════════════════════════════════════════════════════════════════╗
-║        BÀI TẬP 03: HỆ THỐNG GIÁM SÁT TRUY CẬP (MIDDLEWARE)           ║
-║  Sinh viên: Hồ Sỹ Ngọc Hải  │  MSSV: CDCNTT18B10  │  Lớp: CĐ-CNTT18B ║
-╚══════════════════════════════════════════════════════════════════════╝
-
-▶ Truy cập Trang chủ: http://localhost:3000/
-```
-
 ### Bước 3: Kiểm thử các tuyến đường và mã trạng thái HTTP
 | STT | Đường dẫn (Localhost) | Mã HTTP | Mô tả kết quả |
 | :-: | :--- | :-: | :--- |
 | 1 | `http://localhost:3000/` | `200 OK` | Trang chủ tổng quan hệ thống giám sát và bộ đếm trực tiếp |
 | 2 | `http://localhost:3000/news` | `200 OK` | Trang tin tức công nghệ, ghi nhận tăng lượt truy cập |
-| 3 | `http://localhost:3000/stats` | `200 OK` | Thống kê tổng yêu cầu, phân bố từng route và bảng nhật ký gần nhất |
-| 4 | `http://localhost:3000/admin` | `403 Forbidden` | Bị từ chối do thiếu mã truy cập quản trị (kèm form nhập mã) |
-| 5 | `http://localhost:3000/admin?key=sai123` | `403 Forbidden` | Bị từ chối do nhập sai mã truy cập |
-| 6 | `http://localhost:3000/admin?key=admin123` | `200 OK` | Xác thực thành công và mở bảng điều khiển quản trị `/admin` |
-| 7 | `http://localhost:3000/duong-dan-sai` | `404 Not Found` | Trang báo lỗi 404 và ghi nhận sự kiện 404 vào thống kê & logs |
+| 3 | `http://localhost:3000/admin` | `403 Forbidden` | Bị từ chối do thiếu mã truy cập quản trị (kèm form nhập mã) |
+| 4 | `http://localhost:3000/admin?key=admin123` | `200 OK` | Xác thực thành công và mở bảng điều khiển quản trị `/admin` |
+| 5 | `http://localhost:3000/duong-dan-sai` | `404 Not Found` | Trang báo lỗi 404 và ghi nhận sự kiện 404 vào thống kê & logs |
+| 6 | `http://localhost:3000/stats` | `200 OK` | Thống kê tổng yêu cầu, phân bố từng route và bảng nhật ký gần nhất |
 
-### Mẫu nhật ký xuất ra Server Logs trên Terminal:
-```text
-[12/12/2026, 07:45:10] [REQ #1] GET / -> HTTP 200 (2ms)
-[12/12/2026, 07:45:14] [REQ #2] GET /news -> HTTP 200 (1ms)
-[12/12/2026, 07:45:18] [REQ #3] GET /admin -> HTTP 403 (1ms)
-[12/12/2026, 07:45:25] [REQ #4] GET /admin?key=admin123 -> HTTP 200 (1ms)
-[12/12/2026, 07:45:30] [REQ #5] GET /duong-dan-sai -> HTTP 404 (1ms)
-[12/12/2026, 07:45:35] [REQ #6] GET /stats -> HTTP 200 (1ms)
-```
+### Bước 4: Hình ảnh chạy các bước & kết quả cuối cùng trên máy cá nhân (`localhost`)
+
+#### 1. Nhật ký Server Logs ghi nhận trên Terminal (`npm start`)
+Middleware tự động ghi nhận thời gian, thứ tự yêu cầu `[REQ #...]`, phương thức HTTP, đường dẫn và mã trạng thái `200`, `403`, `404`:
+
+![Terminal khởi chạy và Server Logs của Bt03](image/step1-terminal-logs.png)
+
+#### 2. Trang chủ hệ thống giám sát (`/`)
+![Trang chủ Bt03 tại localhost:3000/](image/step2-home.png)
+
+#### 3. Trang tin tức (`/news` — HTTP 200)
+![Trang tin tức Bt03 tại localhost:3000/news](image/step3-news.png)
+
+#### 4. Kiểm soát truy cập trang `/admin` thiếu mã (`HTTP 403 Forbidden`)
+![Trang chặn truy cập 403 khi vào /admin không có mã](image/step4-admin-403.png)
+
+#### 5. Truy cập `/admin?key=admin123` hợp lệ (`HTTP 200 OK`)
+![Bảng điều khiển quản trị sau khi xác thực mã truy cập](image/step5-admin-200.png)
+
+#### 6. Xử lý đường dẫn không tồn tại (`HTTP 404 Not Found`)
+![Trang thông báo 404 khi truy cập URL sai](image/step6-404.png)
+
+#### 7. Kết quả thống kê truy cập thời gian thực (`/stats`)
+![Bảng thống kê tổng số yêu cầu, phân bố route và nhật ký tại /stats](image/step7-stats.png)
 
 ---
 

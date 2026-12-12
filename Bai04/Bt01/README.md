@@ -34,12 +34,16 @@ Xây dựng một website cá nhân hoàn chỉnh bằng nền tảng Node.js v�
 ```text
 Bt01/
 ├── .gitignore            # Bỏ qua node_modules và các tệp môi trường/nhật ký khi đẩy Git
-├── image/                # Thư mục lưu trữ hình ảnh minh họa kết quả trên Render
-│   ├── anh1.png          # Ảnh Giao diện Trang chủ (Route /)
-│   ├── anh2.png          # Ảnh Giao diện Trang Giới thiệu bản thân (Route /about)
-│   ├── anh3.png          # Ảnh Giao diện Trang Kỹ năng chuyên môn (Route /skills)
-│   ├── anh4.png          # Ảnh Giao diện Trang Sở thích cá nhân (Route /hobbies)
-│   └── anh5.png          # Ảnh Giao diện Trang Thông tin liên hệ (Route /contact)
+├── image/                # Thư mục lưu trữ hình ảnh minh họa trên Localhost & Render
+│   ├── local-terminal.png # Ảnh Terminal khởi chạy máy chủ tại localhost:3000
+│   ├── local-home.png     # Ảnh Trang chủ trên máy cá nhân (localhost:3000/)
+│   ├── local-contact.png  # Ảnh Trang Liên hệ trên máy cá nhân (localhost:3000/contact)
+│   ├── local-404.png      # Ảnh Xử lý lỗi 404 trên máy cá nhân
+│   ├── anh1.png          # Ảnh Giao diện Trang chủ trên Render (Route /)
+│   ├── anh2.png          # Ảnh Giao diện Trang Giới thiệu bản thân trên Render (Route /about)
+│   ├── anh3.png          # Ảnh Giao diện Trang Kỹ năng chuyên môn trên Render (Route /skills)
+│   ├── anh4.png          # Ảnh Giao diện Trang Sở thích cá nhân trên Render (Route /hobbies)
+│   └── anh5.png          # Ảnh Giao diện Trang Thông tin liên hệ trên Render (Route /contact)
 ├── node_modules/         # Thư viện Express và các phụ thuộc
 ├── public/               # Tệp tĩnh công khai được phục vụ qua express.static
 │   └── css/
@@ -81,8 +85,9 @@ node server.js
 
 ---
 
-## 5. Kết Quả Hiển Thị Chi Tiết Trên Terminal
+## 5. Kết Quả Thực Hiện & Hình Ảnh Minh Họa Trên Máy Cá Nhân (`localhost`)
 
+### 5.1. Khởi chạy máy chủ Express trên Terminal
 Khi thực thi lệnh `node server.js`, Terminal hiển thị banner thông tin sinh viên cùng đường link trang chủ truy cập trực tiếp:
 
 ```text
@@ -96,6 +101,25 @@ PS D:\CĐ-CNTT18B\NODEJS\Bai04\Bt01> node server.js
 ✔ Web Server đang chạy tại: http://localhost:3000
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
+
+![Khởi chạy server Bt01 trên Terminal tại localhost](image/local-terminal.png)
+
+### 5.2. Kết quả hiển thị giao diện các bước trên `http://localhost:3000/`
+
+#### Bước 1: Mở Trang Chủ (`http://localhost:3000/`)
+Hiển thị thanh điều hướng 5 trang, Hero Banner chào mừng và các thẻ liên kết nhanh:
+
+![Trang chủ Bt01 chạy trên localhost](image/local-home.png)
+
+#### Bước 2: Kiểm tra Trang Liên Hệ (`http://localhost:3000/contact`)
+Hiển thị đầy đủ kênh kết nối Email (`hhosyngoc@gmail.com`), GitHub (`github.com/NgocHai8826`) và biểu mẫu gửi lời nhắn:
+
+![Trang liên hệ Bt01 chạy trên localhost](image/local-contact.png)
+
+#### Bước 3: Kiểm tra xử lý đường dẫn không tồn tại (`http://localhost:3000/khong-ton-tai`)
+Middleware bắt lỗi đường dẫn sai và trả về HTTP `404` kèm trang thông báo thân thiện:
+
+![Trang 404 Bt01 chạy trên localhost](image/local-404.png)
 
 ---
 

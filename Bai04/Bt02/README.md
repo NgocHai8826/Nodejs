@@ -31,6 +31,13 @@ Bt02/
 ├── .gitignore                # Loại trừ node_modules/, .env và tệp log khi đẩy Git
 ├── data/
 │   └── products.js           # Mảng dữ liệu 12 sản phẩm công nghệ (SP01 - SP12)
+├── image/                    # Hình ảnh chạy các bước & kết quả trên localhost
+│   ├── step1-terminal.png    # Terminal cài đặt và khởi chạy npm start
+│   ├── step2-products.png    # Danh sách 12 sản phẩm tại /products
+│   ├── step3-detail.png      # Chi tiết sản phẩm SP01 và sản phẩm cùng danh mục
+│   ├── step4-search.png      # Tìm kiếm sản phẩm theo tên (/search?name=Laptop)
+│   ├── step5-filter.png      # Lọc sản phẩm theo giá (/filter?maxPrice=10000000)
+│   └── step6-notfound.png    # Xử lý trường hợp không tìm thấy sản phẩm (404)
 ├── public/
 │   ├── css/
 │   │   └── style.css         # Giao diện CSS hiện đại, lưới thẻ sản phẩm responsive
@@ -66,9 +73,10 @@ Bt02/
 
 ## 5. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
-### Bước 1: Cài đặt thư viện phụ thuộc
-Mở Terminal tại thư mục `Bai04\Bt02` và chạy:
+### Bước 1: Di chuyển vào thư mục bài tập & cài đặt thư viện phụ thuộc
+Mở Terminal tại thư mục dự án và chạy:
 ```powershell
+cd Bai04\Bt02
 npm install
 ```
 
@@ -80,6 +88,10 @@ npm start
 
 **Kết quả hiển thị trên Terminal:**
 ```text
+PS D:\CĐ-CNTT18B\NODEJS\Bai04\Bt02> npm start
+> bt02-product-lookup@1.0.0 start
+> node server.js
+
 ╔══════════════════════════════════════════════════════════════════════╗
 ║          BÀI TẬP 02: WEBSITE TRA CỨU SẢN PHẨM (EXPRESS)              ║
 ║  Sinh viên: Hồ Sỹ Ngọc Hải  │  MSSV: CDCNTT18B10  │  Lớp: CĐ-CNTT18B ║
@@ -87,6 +99,8 @@ npm start
 
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
+
+![Terminal khởi chạy website tra cứu sản phẩm Bt02](image/step1-terminal.png)
 
 ### Bước 3: Kiểm thử đầy đủ các tuyến đường (Routes)
 | STT | Đường dẫn (Localhost) | Phương thức | HTTP | Kết quả mong đợi |
@@ -99,6 +113,23 @@ npm start
 | 6 | `http://localhost:3000/search?name=KhongTonTai` | `GET` | `404` | Giao diện trạng thái rỗng "Không tìm thấy sản phẩm phù hợp" |
 | 7 | `http://localhost:3000/filter?maxPrice=10000000` | `GET` | `200` | Lọc các sản phẩm có giá ≤ 10.000.000 ₫ sắp xếp tăng dần |
 | 8 | `http://localhost:3000/filter?maxPrice=abc` | `GET` | `400` | Thông báo lỗi tham số `maxPrice` không hợp lệ |
+
+### Bước 4: Hình ảnh chạy các bước & kết quả cuối cùng trên máy cá nhân (`localhost`)
+
+#### 1. Hiển thị danh sách 12 sản phẩm (`/products`)
+![Danh sách 12 sản phẩm công nghệ tại localhost:3000/products](image/step2-products.png)
+
+#### 2. Xem chi tiết sản phẩm (`/products/SP01`)
+![Chi tiết sản phẩm SP01 và gợi ý cùng danh mục](image/step3-detail.png)
+
+#### 3. Tìm kiếm sản phẩm theo tên (`/search?name=Laptop`)
+![Kết quả tìm kiếm Laptop tại localhost:3000/search](image/step4-search.png)
+
+#### 4. Lọc sản phẩm theo giá tối đa (`/filter?maxPrice=10000000`)
+![Kết quả lọc sản phẩm dưới 10 triệu tại localhost:3000/filter](image/step5-filter.png)
+
+#### 5. Xử lý không tìm thấy sản phẩm (`HTTP 404`)
+![Thông báo không tìm thấy sản phẩm SP999 (404)](image/step6-notfound.png)
 
 ---
 

@@ -53,6 +53,13 @@ QuanlyCV/
 │   └── db.js                         # Kết nối cơ sở dữ liệu MongoDB qua Mongoose
 ├── controllers/
 │   └── taskController.js             # Xử lý CRUD, lọc status/priority/overdue & Aggregation stats
+├── image/                            # Ảnh chụp Terminal & kết quả kiểm thử API/UI trên localhost
+│   ├── step1-terminal-seed-start.png
+│   ├── step2-web-ui.png
+│   ├── step3-filter-completed.png
+│   ├── step4-filter-high.png
+│   ├── step5-api-tasks-json.png
+│   └── step6-api-test-400-404.png
 ├── middlewares/
 │   ├── errorHandler.js               # Middleware xử lý lỗi 400 / 404 / 500 chuẩn JSON
 │   └── logger.js                     # Middleware ghi nhật ký truy cập API (Server Logs)
@@ -78,8 +85,9 @@ QuanlyCV/
 ## 4. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
 ### Bước 1: Cài đặt thư viện phụ thuộc
-Mở Terminal tại thư mục `Bai05\QuanlyCV` và chạy:
+Mở Terminal tại thư mục gốc `NODEJS` (hoặc di chuyển thẳng vào `Bai05\QuanlyCV`) và chạy các lệnh sau:
 ```powershell
+cd Bai05\QuanlyCV
 npm install
 ```
 
@@ -105,6 +113,8 @@ npm start
 
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
+
+![Ảnh Terminal chạy npm run seed và npm start trên localhost](image/step1-terminal-seed-start.png)
 
 ### Bước 4: Kiểm thử đầy đủ các API bằng Postman
 1. Mở **Postman** → bấm **Import** → chọn tệp `QuanlyCV.postman_collection.json`.
@@ -139,6 +149,23 @@ npm start
   "status": "in_progress"
 }
 ```
+
+### Bước 5: Hình ảnh chạy từng bước & Kết quả cuối cùng trên máy cá nhân (`localhost`)
+
+1. **Giao diện Web quản lý lịch tập luyện & sức khỏe cá nhân (`http://localhost:3000/`):**
+![Giao diện chính QuanlyCV trên localhost](image/step2-web-ui.png)
+
+2. **Lọc danh sách kế hoạch đã hoàn thành (`?status=completed`):**
+![Lọc danh sách đã hoàn thành trên localhost](image/step3-filter-completed.png)
+
+3. **Lọc danh sách kế hoạch ưu tiên cao (`?priority=high`):**
+![Lọc danh sách ưu tiên cao trên localhost](image/step4-filter-high.png)
+
+4. **Kết quả JSON trả về từ RESTful API (`GET http://localhost:3000/api/tasks`):**
+![Phản hồi JSON từ GET /api/tasks trên localhost](image/step5-api-tasks-json.png)
+
+5. **Kiểm thử các trường hợp lỗi `400 Bad Request` / `404 Not Found` và kết quả cuối cùng trên `localhost`:**
+![Kiểm thử xử lý lỗi API chuẩn JSON 400 và 404 trên localhost](image/step6-api-test-400-404.png)
 
 ---
 
