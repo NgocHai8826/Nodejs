@@ -13,10 +13,20 @@
         🏃 FitTrack Personal
         <span class="badge">CDCNTT18B10</span>
       </a>
+
+      <nav class="mode-switcher" aria-label="Chuyển đổi giao diện Web và API">
+        <button type="button" class="mode-btn active" id="btn-mode-ui" data-mode="ui">
+          🗓️ Quản lý Lịch tập
+        </button>
+        <button type="button" class="mode-btn" id="btn-mode-api" data-mode="api">
+          <span class="mode-tag">{ }</span> Giao diện API
+        </button>
+      </nav>
     </div>
   </header>
 
   <main class="main-wrapper">
+    <div id="ui-workspace">
     <section class="hero" style="background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #0ea5e9 100%);">
       <h1>Quản Lý Lịch Tập Luyện & Sức Khỏe Cá Nhân</h1>
       <p>Theo dõi kế hoạch tập thể lực, dinh dưỡng, giấc ngủ và lịch khám sức khỏe hằng ngày với Node.js, Express và MongoDB — hỗ trợ lọc trạng thái, mức độ ưu tiên, cảnh báo quá hạn và thống kê tự động.</p>
@@ -146,6 +156,144 @@
 
           <div id="task-list" class="task-list">
             <p style="color: var(--text-muted);">Đang tải dữ liệu từ MongoDB...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section id="api-workspace" class="api-workspace hidden" aria-live="polite">
+      <div class="api-banner">
+        <div>
+          <div class="api-banner-eyebrow">RESTFUL API STUDIO · MONGODB & EXPRESS</div>
+          <h2>Giao Diện Kiểm Thử & Chuyển Đổi API Trực Tiếp</h2>
+          <p>Chuyển nhanh giữa các endpoint CRUD, bộ lọc query, Aggregation thống kê và kịch bản kiểm thử lỗi 400 / 404 theo chuẩn JSON.</p>
+        </div>
+        <div class="api-banner-actions">
+          <span class="api-base-pill">Base URL: <code id="api-base-origin">http://localhost:3000</code></span>
+        </div>
+      </div>
+
+      <form id="api-request-form" class="card api-request-bar">
+        <select id="api-method" class="api-method-select method-GET" aria-label="HTTP Method">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <input type="text" id="api-url" class="api-url-input" value="/api/tasks" placeholder="/api/tasks" spellcheck="false" autocomplete="off">
+        <button type="submit" class="btn btn-primary api-send-btn" id="api-send-btn">▶ Gửi Request</button>
+        <a href="/api/tasks" target="_blank" rel="noopener" class="btn btn-outline api-raw-link" id="api-raw-link" title="Mở phản hồi JSON gốc trong tab mới">↗ JSON gốc</a>
+      </form>
+
+      <div class="api-grid">
+        <aside class="card api-sidebar">
+          <div class="card-title">
+            <span>🔀 Nút Chuyển Endpoint API</span>
+          </div>
+
+          <div class="api-group">
+            <div class="api-group-label">Truy vấn & Thống kê (GET)</div>
+            <div class="api-preset-list">
+              <button type="button" class="api-preset-btn active" data-method="GET" data-url="/api/tasks">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>/api/tasks</strong><small>Toàn bộ kế hoạch</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks?status=completed">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>?status=completed</strong><small>Lọc đã hoàn thành</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks?priority=high">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>?priority=high</strong><small>Lọc ưu tiên cao</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks?overdue=true">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>?overdue=true</strong><small>Lọc kế hoạch quá hạn</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks/stats">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>/api/tasks/stats</strong><small>Thống kê tổng hợp</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/health">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>/api/health</strong><small>Trạng thái Server & DB</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="api-group">
+            <div class="api-group-label">Thao tác CRUD (:id thực từ MongoDB)</div>
+            <select id="api-target-id" class="form-control api-id-select" aria-label="Chọn bản ghi mẫu">
+              <option value="">Đang tải danh sách ID...</option>
+            </select>
+            <div class="api-preset-list" style="margin-top: 8px;">
+              <button type="button" class="api-preset-btn" data-method="GET" data-use-id="true" data-url-tpl="/api/tasks/{id}">
+                <span class="m-badge m-GET">GET</span>
+                <span class="preset-meta"><strong>/api/tasks/:id</strong><small>Xem chi tiết theo ID</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="POST" data-url="/api/tasks" data-body-preset="create">
+                <span class="m-badge m-POST">POST</span>
+                <span class="preset-meta"><strong>/api/tasks</strong><small>Thêm kế hoạch mới (201)</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="PUT" data-use-id="true" data-url-tpl="/api/tasks/{id}" data-body-preset="update">
+                <span class="m-badge m-PUT">PUT</span>
+                <span class="preset-meta"><strong>/api/tasks/:id</strong><small>Cập nhật kế hoạch (200)</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="PATCH" data-use-id="true" data-url-tpl="/api/tasks/{id}/status" data-body-preset="patch">
+                <span class="m-badge m-PATCH">PATCH</span>
+                <span class="preset-meta"><strong>/api/tasks/:id/status</strong><small>Đổi nhanh trạng thái</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="DELETE" data-use-id="true" data-url-tpl="/api/tasks/{id}">
+                <span class="m-badge m-DELETE">DEL</span>
+                <span class="preset-meta"><strong>/api/tasks/:id</strong><small>Xóa bản ghi theo ID</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="api-group">
+            <div class="api-group-label">Kiểm thử chuẩn lỗi (400 / 404)</div>
+            <div class="api-preset-list">
+              <button type="button" class="api-preset-btn" data-method="POST" data-url="/api/tasks" data-body-preset="invalid">
+                <span class="m-badge m-ERR">400</span>
+                <span class="preset-meta"><strong>POST thiếu dữ liệu</strong><small>Bắt lỗi Mongoose & Validation</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks/id-khong-hop-le-123">
+                <span class="m-badge m-ERR">400</span>
+                <span class="preset-meta"><strong>ID sai định dạng</strong><small>Kiểm tra ObjectId hợp lệ</small></span>
+              </button>
+              <button type="button" class="api-preset-btn" data-method="GET" data-url="/api/tasks/65a000000000000000000000">
+                <span class="m-badge m-ERR">404</span>
+                <span class="preset-meta"><strong>ID không tồn tại</strong><small>Trả về JSON 404 Not Found</small></span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="api-main-col">
+          <div class="card api-body-card" id="api-body-card">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <span>📝 Request Body (JSON)</span>
+              <button type="button" class="btn btn-outline btn-sm" id="api-format-body">✨ Căn chỉnh JSON</button>
+            </div>
+            <textarea id="api-body" class="api-body-editor" rows="7" spellcheck="false" placeholder='{"title": "Chạy bộ buổi sáng", "dueDate": "2026-12-20", "priority": "high", "status": "pending"}'></textarea>
+          </div>
+
+          <div class="card api-response-card">
+            <div class="api-response-header">
+              <div class="api-resp-title">
+                <span>📡 Phản Hồi JSON Từ Server</span>
+                <code class="api-resp-endpoint" id="api-resp-endpoint">GET /api/tasks</code>
+              </div>
+              <div class="api-resp-meta">
+                <span class="http-badge http-2xx" id="api-resp-status">HTTP 200 OK</span>
+                <span class="meta-chip" id="api-resp-time">0 ms</span>
+                <span class="meta-chip" id="api-resp-size">0 B</span>
+                <button type="button" class="btn btn-outline btn-sm" id="api-copy-btn">📋 Sao chép</button>
+              </div>
+            </div>
+            <pre class="json-console" id="api-json-output"><code id="api-json-code">// Chọn endpoint bên trái hoặc bấm "Gửi Request" để xem kết quả JSON từ server...</code></pre>
           </div>
         </div>
       </div>
@@ -358,6 +506,254 @@
     });
 
     Promise.all([loadTasks('/api/tasks'), refreshStats()]);
+
+    // ==========================
+    // CHUYỂN CHẾ ĐỘ & GIAO DIỆN API
+    // ==========================
+    let cachedTasksForApi = [];
+    let lastRawJsonText = '';
+
+    const BODY_PRESETS = {
+      create: {
+        title: 'Bơi lội 1000m cuối tuần',
+        description: 'Tập bơi ếch và bơi sải tăng dung tích phổi, giãn cơ toàn thân',
+        category: 'Thể lực',
+        targetNote: '1000m · 20 vòng hồ',
+        durationMinutes: 45,
+        dueDate: '2026-12-20',
+        priority: 'high',
+        status: 'in_progress'
+      },
+      update: {
+        title: 'Chạy bộ 5km buổi sáng (Đã cập nhật)',
+        durationMinutes: 50,
+        priority: 'high',
+        status: 'in_progress'
+      },
+      patch: {
+        status: 'completed'
+      },
+      invalid: {
+        title: ''
+      }
+    };
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      return `${(bytes / 1024).toFixed(2)} KB`;
+    }
+
+    function syntaxHighlightJson(jsonStr) {
+      const tokenRe = /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g;
+      let out = '';
+      let lastIdx = 0;
+      let match;
+      while ((match = tokenRe.exec(jsonStr)) !== null) {
+        if (match.index > lastIdx) {
+          out += escapeHtml(jsonStr.slice(lastIdx, match.index));
+        }
+        const token = match[0];
+        let cls = 'json-num';
+        if (token.startsWith('"')) {
+          cls = token.endsWith(':') ? 'json-key' : 'json-str';
+        } else if (token === 'true' || token === 'false') {
+          cls = 'json-bool';
+        } else if (token === 'null') {
+          cls = 'json-null';
+        }
+        out += `<span class="${cls}">${escapeHtml(token)}</span>`;
+        lastIdx = tokenRe.lastIndex;
+      }
+      if (lastIdx < jsonStr.length) {
+        out += escapeHtml(jsonStr.slice(lastIdx));
+      }
+      return out;
+    }
+
+    function updateMethodAppearance() {
+      const sel = document.getElementById('api-method');
+      const m = sel.value;
+      sel.className = `api-method-select method-${m}`;
+      const bodyCard = document.getElementById('api-body-card');
+      bodyCard.style.display = (m === 'POST' || m === 'PUT' || m === 'PATCH') ? 'block' : 'none';
+
+      const urlVal = document.getElementById('api-url').value.trim() || '/api/tasks';
+      const rawLink = document.getElementById('api-raw-link');
+      rawLink.href = urlVal.startsWith('/') ? urlVal : `/${urlVal}`;
+      rawLink.style.display = m === 'GET' ? 'inline-flex' : 'none';
+    }
+
+    async function refreshApiTaskOptions() {
+      try {
+        const res = await fetch('/api/tasks');
+        const json = await res.json();
+        const select = document.getElementById('api-target-id');
+        if (!json.success || !Array.isArray(json.data) || !json.data.length) {
+          select.innerHTML = '<option value="65a000000000000000000000">Chưa có bản ghi mẫu</option>';
+          cachedTasksForApi = [];
+          return;
+        }
+        cachedTasksForApi = json.data;
+        const prev = select.value;
+        select.innerHTML = json.data.map((t) => {
+          const shortTitle = t.title.length > 32 ? t.title.slice(0, 32) + '…' : t.title;
+          return `<option value="${escapeHtml(t._id)}">${escapeHtml(shortTitle)} (${t._id.slice(-6)})</option>`;
+        }).join('');
+        if (prev && json.data.some((t) => t._id === prev)) {
+          select.value = prev;
+        }
+      } catch {}
+    }
+
+    async function executeApiRequest() {
+      const method = document.getElementById('api-method').value;
+      let url = document.getElementById('api-url').value.trim() || '/api/tasks';
+      if (!url.startsWith('/')) url = '/' + url;
+      document.getElementById('api-url').value = url;
+      updateMethodAppearance();
+
+      const respEndpoint = document.getElementById('api-resp-endpoint');
+      const respStatus = document.getElementById('api-resp-status');
+      const respTime = document.getElementById('api-resp-time');
+      const respSize = document.getElementById('api-resp-size');
+      const jsonCode = document.getElementById('api-json-code');
+
+      respEndpoint.textContent = `${method} ${url}`;
+      respStatus.textContent = 'Đang gửi...';
+      respStatus.className = 'http-badge http-wait';
+
+      const opts = { method, headers: {} };
+      if (method === 'POST' || method === 'PUT' || method === 'PATCH') {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = document.getElementById('api-body').value;
+      }
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, opts);
+        const text = await res.text();
+        const elapsed = Math.max(1, Math.round(performance.now() - t0));
+        const bytes = new Blob([text]).size;
+
+        let formatted = text;
+        try {
+          formatted = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {}
+
+        lastRawJsonText = formatted;
+        jsonCode.innerHTML = syntaxHighlightJson(formatted);
+        respStatus.textContent = `HTTP ${res.status} ${res.statusText || ''}`.trim();
+        respStatus.className = 'http-badge ' + (res.status >= 500 ? 'http-5xx' : res.status >= 400 ? 'http-4xx' : 'http-2xx');
+        respTime.textContent = `${elapsed} ms`;
+        respSize.textContent = formatBytes(bytes);
+
+        if (method !== 'GET' && res.ok) {
+          await refreshApiTaskOptions();
+        }
+      } catch (err) {
+        lastRawJsonText = JSON.stringify({ error: err.message }, null, 2);
+        jsonCode.innerHTML = syntaxHighlightJson(lastRawJsonText);
+        respStatus.textContent = 'Lỗi kết nối';
+        respStatus.className = 'http-badge http-5xx';
+      }
+    }
+
+    async function switchWorkspaceMode(mode, updateUrl = true) {
+      const uiBox = document.getElementById('ui-workspace');
+      const apiBox = document.getElementById('api-workspace');
+      const btnUi = document.getElementById('btn-mode-ui');
+      const btnApi = document.getElementById('btn-mode-api');
+
+      if (mode === 'api') {
+        uiBox.classList.add('hidden');
+        apiBox.classList.remove('hidden');
+        btnUi.classList.remove('active');
+        btnApi.classList.add('active');
+        if (updateUrl) history.replaceState(null, '', '/?view=api');
+        updateMethodAppearance();
+        await refreshApiTaskOptions();
+        await executeApiRequest();
+      } else {
+        apiBox.classList.add('hidden');
+        uiBox.classList.remove('hidden');
+        btnApi.classList.remove('active');
+        btnUi.classList.add('active');
+        if (updateUrl) history.replaceState(null, '', '/');
+        await Promise.all([loadTasks(currentEndpoint), refreshStats()]);
+      }
+    }
+
+    document.getElementById('btn-mode-ui').addEventListener('click', () => switchWorkspaceMode('ui'));
+    document.getElementById('btn-mode-api').addEventListener('click', () => switchWorkspaceMode('api'));
+
+    document.getElementById('api-method').addEventListener('change', updateMethodAppearance);
+    document.getElementById('api-url').addEventListener('input', updateMethodAppearance);
+
+    document.getElementById('api-request-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      executeApiRequest();
+    });
+
+    document.querySelectorAll('.api-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.api-preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const method = btn.dataset.method || 'GET';
+        let targetUrl = btn.dataset.url || '';
+        if (btn.dataset.useId === 'true') {
+          const selectedId = document.getElementById('api-target-id').value || '65a000000000000000000000';
+          targetUrl = btn.dataset.urlTpl.replace('{id}', selectedId);
+        }
+
+        document.getElementById('api-method').value = method;
+        document.getElementById('api-url').value = targetUrl;
+
+        const presetKey = btn.dataset.bodyPreset;
+        if (presetKey && BODY_PRESETS[presetKey]) {
+          document.getElementById('api-body').value = JSON.stringify(BODY_PRESETS[presetKey], null, 2);
+        }
+
+        updateMethodAppearance();
+        executeApiRequest();
+      });
+    });
+
+    document.getElementById('api-target-id').addEventListener('change', () => {
+      const activePreset = document.querySelector('.api-preset-btn.active');
+      if (activePreset && activePreset.dataset.useId === 'true') {
+        const id = document.getElementById('api-target-id').value;
+        document.getElementById('api-url').value = activePreset.dataset.urlTpl.replace('{id}', id);
+        updateMethodAppearance();
+        executeApiRequest();
+      }
+    });
+
+    document.getElementById('api-format-body').addEventListener('click', () => {
+      const ta = document.getElementById('api-body');
+      try {
+        ta.value = JSON.stringify(JSON.parse(ta.value), null, 2);
+      } catch {
+        alert('Dữ liệu trong ô Request Body chưa đúng cú pháp JSON.');
+      }
+    });
+
+    document.getElementById('api-copy-btn').addEventListener('click', async () => {
+      if (!lastRawJsonText) return;
+      try {
+        await navigator.clipboard.writeText(lastRawJsonText);
+        const copyBtn = document.getElementById('api-copy-btn');
+        copyBtn.textContent = '✔ Đã sao chép';
+        setTimeout(() => { copyBtn.textContent = '📋 Sao chép'; }, 1800);
+      } catch {}
+    });
+
+    document.getElementById('api-base-origin').textContent = window.location.origin;
+
+    const initView = new URLSearchParams(window.location.search).get('view');
+    if (initView === 'api') {
+      switchWorkspaceMode('api', false);
+    }
   </script>
 </body>
 </html>

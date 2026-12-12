@@ -161,8 +161,8 @@ npm start
 3. **Lọc danh sách kế hoạch ưu tiên cao (`?priority=high`):**
 ![Lọc danh sách ưu tiên cao trên localhost](image/step4-filter-high.png)
 
-4. **Kết quả JSON trả về từ RESTful API (`GET http://localhost:3000/api/tasks`):**
-![Phản hồi JSON từ GET /api/tasks trên localhost](image/step5-api-tasks-json.png)
+4. **Chuyển sang Giao diện API & kiểm thử endpoint trực tiếp (`http://localhost:3000/?view=api`):**
+![Giao diện chuyển đổi và phản hồi JSON RESTful API của QuanlyCV trên localhost](image/step5-api-tasks-json.png)
 
 5. **Kiểm thử các trường hợp lỗi `400 Bad Request` / `404 Not Found` và kết quả cuối cùng trên `localhost`:**
 ![Kiểm thử xử lý lỗi API chuẩn JSON 400 và 404 trên localhost](image/step6-api-test-400-404.png)
