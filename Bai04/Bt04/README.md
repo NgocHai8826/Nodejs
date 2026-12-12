@@ -11,7 +11,6 @@
 - **Đường link website trực tuyến (Render):** [https://bai04-bt04-kgxa.onrender.com/](https://bai04-bt04-kgxa.onrender.com/)
 - **Môn học:** Phát triển ứng dụng hướng máy chủ (Node.js)
 - **Bài học:** Bài 4 — Xây dựng web với nền tảng Express (Express Framework)
-- **Điểm tối đa:** 10.0 điểm
 
 ---
 
