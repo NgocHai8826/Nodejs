@@ -85,12 +85,6 @@ pre {
   border-radius: 6px;
 }
 
-.nav-links {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
 .main-wrapper {
   max-width: 1180px;
   width: 100%;
