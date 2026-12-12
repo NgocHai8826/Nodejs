@@ -11,12 +11,13 @@
 - **Đường link website trực tuyến (Render):** [https://bai04-bt05-fi5o.onrender.com/books](https://bai04-bt05-fi5o.onrender.com/books)
 - **Môn học:** Phát triển ứng dụng hướng máy chủ (Node.js)
 - **Bài học:** Bài 4 — Xây dựng web với nền tảng Express (Express Framework)
+
 ---
 
 ## 2. Mục Tiêu & Yêu Cầu Bài Thực Hành
 Xây dựng website quản lý thư viện hoàn chỉnh theo kiến trúc **MVC (Model – View – Controller)** sử dụng Express Framework và Template Engine **Express-Handlebars**:
 1. **Tổ chức mã nguồn theo mô hình MVC:** Tách bạch hoàn toàn 4 tầng `models/`, `views/`, `controllers/`, `routes/` cùng tầng `middlewares/`.
-2. **Dữ liệu sách mẫu:** Khởi tạo **12 quyển sách** (`BK001` – `BK012`, vượt yêu cầu tối thiểu 10 quyển) gồm mã sách, tên sách, tác giả, thể loại, năm xuất bản, số lượng và mô tả nội dung.
+2. **Dữ liệu sách mẫu:** Khởi tạo **12 quyển sách** (`BK001` – `BK012`, vượt yêu cầu tối thiểu 10 quyển) gồm mã sách, tên sách, tác giả, thể loại, năm xuất bản, số lượng, **ảnh bìa sách riêng cho từng đầu sách** (`bk001.jpg` – `bk012.jpg`) và mô tả nội dung.
 3. **Đầy đủ chức năng CRUD & Tìm kiếm:** Xem danh sách sách + thống kê kho, xem chi tiết sách (+ gợi ý sách cùng thể loại), thêm sách mới, chỉnh sửa thông tin sách, xóa sách và tìm kiếm không dấu/lọc theo thể loại.
 4. **Giao diện Template Engine:** Sử dụng `express-handlebars` (`.hbs`) kết hợp HTML/CSS hiện đại, responsive.
 5. **Middleware ghi nhật ký & xử lý lỗi:** `loggerMiddleware` ghi log từng yêu cầu; `notFoundHandler` & `errorHandler` xử lý chuẩn lỗi `404` và `500`.
@@ -37,8 +38,9 @@ Bt05/
 ├── models/
 │   └── bookModel.js            # Dữ liệu 12 đầu sách, hàm CRUD và kiểm tra hợp lệ
 ├── public/
-│   └── css/
-│       └── style.css           # Giao diện quản trị thư viện hiện đại, responsive
+│   ├── css/
+│   │   └── style.css           # Giao diện quản trị thư viện hiện đại, responsive
+│   └── images/                 # Bộ 12 ảnh bìa sách (bk001.jpg - bk012.jpg) & default-book.svg
 ├── routes/
 │   └── bookRoutes.js           # Định tuyến các đường dẫn /books/*
 ├── views/

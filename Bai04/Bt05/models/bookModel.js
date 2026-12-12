@@ -1,3 +1,5 @@
+const DEFAULT_BOOK_IMAGE = '/images/default-book.svg';
+
 const books = [
   {
     id: 'BK001',
@@ -6,6 +8,7 @@ const books = [
     category: 'Lập trình',
     year: 2021,
     quantity: 12,
+    image: '/images/bk001.jpg',
     description: 'Cuốn sách kinh điển hướng dẫn các nguyên tắc viết mã nguồn dễ đọc, dễ bảo trì và chuẩn mực cho kỹ sư phần mềm.'
   },
   {
@@ -15,6 +18,7 @@ const books = [
     category: 'Lập trình',
     year: 2022,
     quantity: 8,
+    image: '/images/bk002.jpg',
     description: 'Khám phá kiến trúc bất đồng bộ, Event Loop, Streams và các mẫu thiết kế hiện đại trong hệ sinh thái Node.js.'
   },
   {
@@ -24,6 +28,7 @@ const books = [
     category: 'Lập trình',
     year: 2023,
     quantity: 15,
+    image: '/images/bk003.jpg',
     description: 'Phân tích chuyên sâu cơ chế hoạt động bên trong của JavaScript: Scope, Closures, Prototypes và lập trình bất đồng bộ.'
   },
   {
@@ -33,6 +38,7 @@ const books = [
     category: 'Cơ sở dữ liệu',
     year: 2020,
     quantity: 6,
+    image: '/images/bk004.jpg',
     description: 'Kiến thức nền tảng về hệ thống phân tán, lưu trữ dữ liệu SQL/NoSQL, sao chép dữ liệu và đảm bảo tính nhất quán.'
   },
   {
@@ -42,6 +48,7 @@ const books = [
     category: 'Cơ sở dữ liệu',
     year: 2021,
     quantity: 9,
+    image: '/images/bk005.jpg',
     description: 'Hướng dẫn toàn diện thiết kế lược đồ tài liệu, Aggregation Pipeline, đánh chỉ mục và tối ưu hiệu năng MongoDB.'
   },
   {
@@ -51,6 +58,7 @@ const books = [
     category: 'Khoa học máy tính',
     year: 2022,
     quantity: 5,
+    image: '/images/bk006.jpg',
     description: 'Giáo trình chuẩn mực toàn cầu về cấu trúc dữ liệu, độ phức tạp thuật toán, đồ thị và quy hoạch động.'
   },
   {
@@ -60,6 +68,7 @@ const books = [
     category: 'Khoa học máy tính',
     year: 2021,
     quantity: 14,
+    image: '/images/bk007.jpg',
     description: 'Minh họa trực quan, dễ hiểu các giải thuật phổ biến như tìm kiếm nhị phân, đệ quy, Dijkstra và bảng băm.'
   },
   {
@@ -69,6 +78,7 @@ const books = [
     category: 'Kỹ năng lập trình',
     year: 2020,
     quantity: 10,
+    image: '/images/bk008.jpg',
     description: 'Tư duy thực dụng trong phát triển phần mềm chuyên nghiệp, tự động hóa kiểm thử và liên tục nâng cấp tay nghề.'
   },
   {
@@ -78,6 +88,7 @@ const books = [
     category: 'An toàn thông tin',
     year: 2021,
     quantity: 7,
+    image: '/images/bk009.jpg',
     description: 'Phân tích các lỗ hổng web phổ biến như XSS, CSRF, SQL Injection và cách phòng chống an toàn cho ứng dụng Express.'
   },
   {
@@ -87,6 +98,7 @@ const books = [
     category: 'Văn học',
     year: 2019,
     quantity: 20,
+    image: '/images/bk010.jpg',
     description: 'Tác phẩm văn học truyền cảm hứng về hành trình theo đuổi ước mơ, lắng nghe trái tim và vượt qua thử thách.'
   },
   {
@@ -96,6 +108,7 @@ const books = [
     category: 'Kỹ năng sống',
     year: 2020,
     quantity: 18,
+    image: '/images/bk011.jpg',
     description: 'Nghệ thuật giao tiếp, thấu hiểu con người và xây dựng mối quan hệ bền vững trong học tập lẫn công việc.'
   },
   {
@@ -105,6 +118,7 @@ const books = [
     category: 'Kỹ năng sống',
     year: 2022,
     quantity: 0,
+    image: '/images/bk012.jpg',
     description: 'Cẩm nang định hướng tự học, đọc sách, trải nghiệm và phát triển bản thân dành cho sinh viên và người trẻ.'
   }
 ];
@@ -174,6 +188,7 @@ function validateBookData(input, { isEdit = false, currentId = '' } = {}) {
   const category = String(input.category || '').trim();
   const rawYear = String(input.year ?? '').trim();
   const rawQuantity = String(input.quantity ?? '').trim();
+  const imageInput = String(input.image || '').trim();
   const description = String(input.description || '').trim();
 
   if (!isEdit) {
@@ -208,6 +223,19 @@ function validateBookData(input, { isEdit = false, currentId = '' } = {}) {
     errors.push('Số lượng sách phải là số nguyên không âm (từ 0 đến 10000).');
   }
 
+  let resolvedImage = DEFAULT_BOOK_IMAGE;
+  if (imageInput) {
+    const isValidImagePath =
+      imageInput.startsWith('/images/') ||
+      /^https?:\/\/.+/i.test(imageInput);
+    if (!isValidImagePath) {
+      errors.push('Đường dẫn ảnh bìa phải bắt đầu bằng /images/, http:// hoặc https:// (hoặc để trống).');
+      resolvedImage = imageInput;
+    } else {
+      resolvedImage = imageInput;
+    }
+  }
+
   return {
     errors,
     data: {
@@ -217,6 +245,7 @@ function validateBookData(input, { isEdit = false, currentId = '' } = {}) {
       category,
       year: Number.isInteger(yearNum) ? yearNum : rawYear,
       quantity: Number.isInteger(qtyNum) ? qtyNum : rawQuantity,
+      image: resolvedImage,
       description: description || 'Chưa có mô tả chi tiết cho quyển sách này.'
     }
   };
@@ -239,6 +268,7 @@ function updateBook(id, updatedFields) {
     category: updatedFields.category,
     year: updatedFields.year,
     quantity: updatedFields.quantity,
+    image: updatedFields.image || books[index].image || DEFAULT_BOOK_IMAGE,
     description: updatedFields.description
   };
   return books[index];

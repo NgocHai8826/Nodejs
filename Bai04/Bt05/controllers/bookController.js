@@ -59,6 +59,7 @@ function showCreateForm(req, res) {
       category: '',
       year: new Date().getFullYear(),
       quantity: 1,
+      image: '',
       description: ''
     },
     errors: []

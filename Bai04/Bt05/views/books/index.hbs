@@ -74,8 +74,9 @@
             <tr>
               <td><span class="book-id">{{this.id}}</span></td>
               <td>
-                <a href="/books/{{this.id}}" style="color: var(--text-main); font-weight: 600; text-decoration: none;">
-                  {{this.title}}
+                <a href="/books/{{this.id}}" class="book-title-cell">
+                  <img src="{{this.image}}" alt="{{this.title}}" class="book-thumb" loading="lazy">
+                  <span class="book-title-text">{{this.title}}</span>
                 </a>
               </td>
               <td>{{this.author}}</td>

@@ -104,6 +104,18 @@
     </div>
 
     <div class="form-group">
+      <label for="image">Đường dẫn ảnh bìa (tùy chọn)</label>
+      <input
+        id="image"
+        type="text"
+        name="image"
+        class="form-control"
+        placeholder="VD: /images/bk001.jpg hoặc https://... (để trống dùng ảnh mặc định)"
+        value="{{book.image}}"
+      >
+    </div>
+
+    <div class="form-group">
       <label for="description">Mô tả ngắn (tùy chọn)</label>
       <textarea
         id="description"

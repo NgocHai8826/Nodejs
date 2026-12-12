@@ -5,9 +5,13 @@
 <section class="card">
   <div class="detail-grid">
     <div class="book-cover">
-      <div class="icon">📘</div>
-      <span class="book-id">{{book.id}}</span>
-      <span class="cat-pill">{{book.category}}</span>
+      <div class="book-cover-frame">
+        <img src="{{book.image}}" alt="{{book.title}}" class="book-cover-img">
+      </div>
+      <div class="book-cover-badges">
+        <span class="book-id">{{book.id}}</span>
+        <span class="cat-pill">{{book.category}}</span>
+      </div>
     </div>
 
     <div>
@@ -76,7 +80,12 @@
           {{#each relatedBooks}}
             <tr>
               <td><span class="book-id">{{this.id}}</span></td>
-              <td><strong>{{this.title}}</strong></td>
+              <td>
+                <a href="/books/{{this.id}}" class="book-title-cell">
+                  <img src="{{this.image}}" alt="{{this.title}}" class="book-thumb" loading="lazy">
+                  <span class="book-title-text">{{this.title}}</span>
+                </a>
+              </td>
               <td>{{this.author}}</td>
               <td>{{this.year}}</td>
               <td><a href="/books/{{this.id}}" class="btn btn-outline btn-sm">Xem chi tiết →</a></td>
