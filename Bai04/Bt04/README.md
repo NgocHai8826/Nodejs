@@ -1,53 +1,73 @@
 # BÀI TẬP 04: XÂY DỰNG ỨNG DỤNG TÍNH ĐIỂM HỌC TẬP (EXPRESS + PUG)
 
+> 🌐 **Đường link website khi đưa bài lên host:** [https://bai04-bt04-kgxa.onrender.com/](https://bai04-bt04-kgxa.onrender.com/)
+
 ## 1. Thông Tin Sinh Viên
 - **Họ và tên:** Hồ Sỹ Ngọc Hải
 - **Mã sinh viên:** CDCNTT18B10
 - **Lớp:** CĐ-CNTT18B
 - **Email:** [hhosyngoc@gmail.com](mailto:hhosyngoc@gmail.com)
 - **GitHub:** [https://github.com/NgocHai8826?tab=repositories](https://github.com/NgocHai8826?tab=repositories)
-- **Môn học:** Lập trình Node.js
+- **Đường link website trực tuyến (Render):** [https://bai04-bt04-kgxa.onrender.com/](https://bai04-bt04-kgxa.onrender.com/)
+- **Môn học:** Phát triển ứng dụng hướng máy chủ (Node.js)
 - **Bài học:** Bài 4 — Xây dựng web với nền tảng Express (Express Framework)
+- **Điểm tối đa:** 10.0 điểm
 
 ---
 
-## 2. Yêu Cầu Bài Thực Hành
-1. Sử dụng Template Engine **Pug** để xây dựng giao diện động (`layout.pug`, `index.pug`, `result.pug`, `error.pug`).
-2. Tạo biểu mẫu nhập họ tên, điểm thường xuyên, điểm giữa kỳ và điểm cuối kỳ.
-3. Sử dụng phương thức **POST** (`/calculate`) kết hợp `express.urlencoded({ extended: true })` để tiếp nhận dữ liệu.
-4. Tính điểm trung bình theo trọng số **20%**, **30%** và **50%**:
-   - `ĐTB = (Thường xuyên × 0.2) + (Giữa kỳ × 0.3) + (Cuối kỳ × 0.5)`
-5. Hiển thị kết quả điểm trung bình, chi tiết điểm quy đổi từng thành phần và **xếp loại học tập** (Xuất sắc, Giỏi, Khá, Trung bình, Yếu, Kém).
-6. Kiểm tra dữ liệu đầu vào (`validateGradeMiddleware`) và xây dựng **Middleware xử lý lỗi tập trung** (`errorHandler(err, req, res, next)`).
-7. Thực hiện ít nhất một lần cập nhật ứng dụng trên hosting thông qua việc cập nhật mã nguồn trên GitHub (Auto-Deploy CI/CD).
+## 2. Mục Tiêu & Yêu Cầu Bài Thực Hành
+Xây dựng ứng dụng web tính điểm học phần sinh viên bằng Express Framework kết hợp **Template Engine Pug** và **Error-Handling Middleware**:
+1. **Xây dựng giao diện bằng Pug:** Sử dụng bố cục kế thừa (`layout.pug`) cùng các trang `index.pug`, `result.pug`, `error.pug`.
+2. **Biểu mẫu nhập liệu:** Tiếp nhận họ tên sinh viên, tên môn học (tùy chọn), điểm thường xuyên, điểm giữa kỳ và điểm cuối kỳ.
+3. **Tiếp nhận dữ liệu bằng phương thức `POST`:** Sử dụng `POST /calculate` kết hợp `express.urlencoded({ extended: true })`.
+4. **Tính điểm trung bình theo trọng số 20% – 30% – 50%:**
+   $$\text{ĐTB} = (\text{Thường xuyên} \times 0.2) + (\text{Giữa kỳ} \times 0.3) + (\text{Cuối kỳ} \times 0.5)$$
+5. **Hiển thị kết quả & Xếp loại học tập:** Hiển thị điểm trung bình làm tròn 2 chữ số, bảng quy đổi từng cột điểm, điểm chữ (`A+` đến `F`), xếp loại (Xuất sắc / Giỏi / Khá / Trung bình / Yếu / Kém), lời nhận xét và lịch sử tính điểm trong phiên.
+6. **Kiểm tra dữ liệu đầu vào & Middleware xử lý lỗi:** `validateGradeMiddleware` kiểm tra họ tên và thang điểm `[0, 10]`, chuyển lỗi qua `next(err)` tới Error-Handling Middleware 4 tham số `(err, req, res, next)` xử lý chuẩn HTTP `400`, `404`, `500`.
+7. **Cập nhật ứng dụng lên hosting qua GitHub:** Áp dụng quy trình đẩy commit lên GitHub để kích hoạt Auto-Deploy trên Render.
 
 ---
 
 ## 3. Cấu Trúc Thư Mục Dự Án
 ```text
 Bt04/
-├── .gitignore
+├── .gitignore                # Loại trừ node_modules/, .env và tệp log
 ├── middlewares/
-│   ├── errorHandler.js   # Error-Handling Middleware (400 Validation, 404, 500)
-│   └── validateGrade.js  # Middleware kiểm tra tính hợp lệ họ tên và 3 đầu điểm [0..10]
+│   ├── errorHandler.js       # Error-Handling Middleware tập trung (400 / 404 / 500)
+│   └── validateGrade.js      # Middleware kiểm tra hợp lệ họ tên và 3 cột điểm [0..10]
 ├── public/
 │   └── css/
-│       └── style.css     # Giao diện hiện đại, responsive
+│       └── style.css         # Giao diện hiện đại, bảng quy đổi & huy hiệu xếp loại
 ├── views/
-│   ├── layout.pug        # Khung giao diện chung (Navbar + Footer)
-│   ├── index.pug         # Biểu mẫu nhập điểm, bảng quy tắc xếp loại và lịch sử tính
-│   ├── result.pug        # Trang hiển thị điểm trung bình và xếp loại chi tiết
-│   └── error.pug         # Trang thông báo lỗi 404 / 500
+│   ├── layout.pug            # Khung giao diện chung (Navbar + Footer)
+│   ├── index.pug             # Biểu mẫu nhập điểm, thang xếp loại và lịch sử tính
+│   ├── result.pug            # Trang kết quả điểm trung bình và chi tiết trọng số
+│   └── error.pug             # Trang thông báo lỗi 404 / 500
 ├── package.json
-├── server.js
-└── README.md
+├── package-lock.json
+├── server.js                 # Máy chủ Express + cấu hình Pug + định tuyến
+└── README.md                 # Tài liệu báo cáo và hướng dẫn triển khai
 ```
 
 ---
 
-## 4. Phần 1: Chạy Ứng Dụng Trên Máy Cá Nhân (Localhost)
+## 4. Thang Điểm Xếp Loại Học Tập
+
+| Điểm trung bình (Hệ 10) | Xếp loại học tập | Điểm chữ |
+| :-: | :--- | :-: |
+| `9.00 – 10.00` | Xuất sắc | `A+` |
+| `8.00 – 8.99` | Giỏi | `A` |
+| `7.00 – 7.99` | Khá | `B` |
+| `5.00 – 6.99` | Trung bình | `C` |
+| `4.00 – 4.99` | Yếu | `D` |
+| `< 4.00` | Kém | `F` |
+
+---
+
+## 5. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
 ### Bước 1: Cài đặt thư viện phụ thuộc
+Mở Terminal tại thư mục `Bai04\Bt04` và chạy:
 ```powershell
 npm install
 ```
@@ -57,28 +77,53 @@ npm install
 npm start
 ```
 
-### Bước 3: Kịch bản kiểm thử
-1. **Dữ liệu hợp lệ:** Truy cập `http://localhost:3000/`, nhập `Hồ Sỹ Ngọc Hải`, điểm TX = `8.5`, GK = `8.0`, CK = `9.0` → nhấn **Tính điểm & Xếp loại** → kết quả ĐTB = `8.60`, xếp loại **Giỏi (A)**.
-2. **Dữ liệu không hợp lệ (HTTP 400):** Bỏ trống họ tên hoặc nhập điểm `12` / `-2` / `abc` → `validateGradeMiddleware` bắt lỗi và chuyển sang `errorHandler` hiển thị danh sách lỗi chi tiết trên biểu mẫu.
-3. **Kiểm thử lỗi 500 & 404:** Truy cập `/test-error` (HTTP `500`) hoặc `/duong-dan-sai` (HTTP `404`) để kiểm tra Middleware xử lý lỗi.
+**Kết quả hiển thị trên Terminal:**
+```text
+╔══════════════════════════════════════════════════════════════════════╗
+║        BÀI TẬP 04: ỨNG DỤNG TÍNH ĐIỂM HỌC TẬP (EXPRESS + PUG)        ║
+║  Sinh viên: Hồ Sỹ Ngọc Hải  │  MSSV: CDCNTT18B10  │  Lớp: CĐ-CNTT18B ║
+╚══════════════════════════════════════════════════════════════════════╝
 
-*(Sẽ bổ sung hình ảnh chụp màn hình chạy thực tế trên máy cá nhân tại thư mục `image/` trước khi nộp bài)*
+▶ Truy cập Trang chủ: http://localhost:3000/
+```
+
+### Bước 3: Kịch bản kiểm thử đầy đủ
+| STT | Tình huống kiểm thử | Phương thức / URL | Mã HTTP | Kết quả mong đợi |
+| :-: | :--- | :--- | :-: | :--- |
+| 1 | Mở trang biểu mẫu nhập điểm | `GET /` | `200` | Hiển thị biểu mẫu nhập điểm + bảng quy tắc xếp loại |
+| 2 | Nhập hợp lệ (`TX=8.5, GK=8.0, CK=9.0`) | `POST /calculate` | `200` | Trả về `ĐTB = 8.60`, xếp loại **Giỏi (A)** và lưu lịch sử |
+| 3 | Nhập sai (trống họ tên, điểm `12`, `-1`, `abc`) | `POST /calculate` | `400` | `validateGradeMiddleware` → `errorHandler` báo danh sách lỗi và giữ nguyên dữ liệu đã nhập |
+| 4 | Kiểm thử lỗi hệ thống giả lập | `GET /test-error` | `500` | `errorHandler` render trang lỗi `500` thân thiện |
+| 5 | Truy cập đường dẫn không tồn tại | `GET /sai-duong-dan` | `404` | Render trang lỗi `404` kèm nút quay lại |
 
 ---
 
-## 5. Phần 2: Triển Khai & Cập Nhật Ứng Dụng Qua GitHub Trên Render
+## 6. Phần 2: Triển Khai & Cập Nhật Ứng Dụng Qua GitHub Trên Render
 
-### 5.1. Triển khai lần đầu trên Render.com
-1. Đẩy mã nguồn `Bt04` lên GitHub.
-2. Tạo **Web Service** trên Render (`Build Command: npm install`, `Start Command: npm start`).
+### 6.1. Chuẩn bị mã nguồn & Triển khai trên Render.com
+- Đã cấu hình `const PORT = process.env.PORT || 3000;`, `"start": "node server.js"` trong `package.json` và `.gitignore`.
+- Kết nối kho chứa `https://github.com/NgocHai8826/Nodejs` trên Render với cấu hình:
+  - **Root Directory:** `Bai04/Bt04`
+  - **Region:** `Singapore`
+  - **Runtime:** `Node`
+  - **Build Command:** `npm install`
+  - **Start Command:** `npm start`
+  - **Instance Type:** `Free ($0/tháng)`
 
-### 5.2. Quy trình cập nhật ứng dụng qua GitHub (Auto-Deploy)
-1. Thực hiện chỉnh sửa cải tiến trên máy cá nhân (ví dụ: bổ sung lời nhận xét học tập hoặc lịch sử tính điểm).
-2. Commit và đẩy mã nguồn mới lên GitHub:
-   ```powershell
-   git add .
-   git commit -m "Cap nhat tinh nang lich su tinh diem va nhan xet xep loai"
-   git push origin main
-   ```
-3. Render tự động nhận sự kiện `push` từ GitHub, tiến hành build lại và xuất bản phiên bản mới trong tab **Events / Deploys**.
-4. **Đường link triển khai:** *(Cập nhật sau khi triển khai lên Render)*
+### 6.2. Quy trình cập nhật ứng dụng qua GitHub (Auto-Deploy CI/CD)
+Mỗi khi chỉnh sửa hoặc bổ sung tính năng mới (ví dụ cập nhật nhận xét xếp loại, lịch sử tính điểm hoặc tài liệu):
+```powershell
+git add .
+git commit -m "Cap nhat ung dung tinh diem hoc tap Bai04 Bt04"
+git push origin main
+```
+Render tự động phát hiện commit mới trên nhánh `main`, tiến hành build lại (`npm install`) và triển khai phiên bản mới tự động (theo dõi trong tab **Events / Deploys**).
+
+### 6.3. Đường link truy cập & kiểm thử trực tuyến trên Render
+- **Ứng dụng Tính Điểm Học Tập:** [https://bai04-bt04-kgxa.onrender.com/](https://bai04-bt04-kgxa.onrender.com/)
+- **Kiểm thử Error Middleware (`500`):** [https://bai04-bt04-kgxa.onrender.com/test-error](https://bai04-bt04-kgxa.onrender.com/test-error)
+- **Kiểm thử đường dẫn sai (`404`):** [https://bai04-bt04-kgxa.onrender.com/khong-ton-tai](https://bai04-bt04-kgxa.onrender.com/khong-ton-tai)
+
+> [!NOTE]
+> **Lưu ý về cơ chế Spin Down (Cold Start) của gói Render Free:**
+> Sau 15 phút không có lượt truy cập, máy chủ Render Free tự động ngủ đông và cần khoảng **30–50 giây** để khởi động lại ở lần bấm mở đầu tiên. Sau khi tải xong, mọi thao tác tính điểm và chuyển trang đều phản hồi ngay lập tức.

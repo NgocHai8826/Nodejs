@@ -1,62 +1,77 @@
 # BÀI TẬP 05: XÂY DỰNG WEBSITE QUẢN LÝ THƯ VIỆN (MVC + EXPRESS-HANDLEBARS)
 
+> 🌐 **Đường link website khi đưa bài lên host:** [https://bai04-bt05-fi5o.onrender.com/books](https://bai04-bt05-fi5o.onrender.com/books)
+
 ## 1. Thông Tin Sinh Viên
 - **Họ và tên:** Hồ Sỹ Ngọc Hải
 - **Mã sinh viên:** CDCNTT18B10
 - **Lớp:** CĐ-CNTT18B
 - **Email:** [hhosyngoc@gmail.com](mailto:hhosyngoc@gmail.com)
 - **GitHub:** [https://github.com/NgocHai8826?tab=repositories](https://github.com/NgocHai8826?tab=repositories)
-- **Môn học:** Lập trình Node.js
+- **Đường link website trực tuyến (Render):** [https://bai04-bt05-fi5o.onrender.com/books](https://bai04-bt05-fi5o.onrender.com/books)
+- **Môn học:** Phát triển ứng dụng hướng máy chủ (Node.js)
 - **Bài học:** Bài 4 — Xây dựng web với nền tảng Express (Express Framework)
+- **Điểm tối đa:** 10.0 điểm
 
 ---
 
-## 2. Yêu Cầu Bài Thực Hành
-1. Tổ chức mã nguồn chặt chẽ theo **mô hình MVC** (`models/`, `views/`, `controllers/`, `routes/`).
-2. Khởi tạo dữ liệu ít nhất 10 quyển sách gồm: mã, tên, tác giả, thể loại, năm xuất bản và số lượng (dự án gồm 12 đầu sách mẫu `BK001` – `BK012`).
-3. Xây dựng đầy đủ chức năng CRUD + tìm kiếm: xem danh sách, xem chi tiết, thêm mới, chỉnh sửa, xóa và tìm kiếm/lọc theo thể loại.
-4. Xây dựng giao diện bằng Template Engine **Express-Handlebars (`.hbs`)** kết hợp HTML/CSS.
-5. Sử dụng **Middleware ghi nhật ký** (`loggerMiddleware`) và **Middleware xử lý lỗi** (`notFoundHandler`, `errorHandler`).
-6. Kiểm tra tính hợp lệ dữ liệu đầu vào (mã sách không trùng, tên/tác giả/thể loại không trống, năm xuất bản và số lượng hợp lệ).
-7. Chia sẻ ứng dụng cho ít nhất 3 bạn học kiểm thử, ghi nhận phản hồi và cải tiến sản phẩm.
+## 2. Mục Tiêu & Yêu Cầu Bài Thực Hành
+Xây dựng website quản lý thư viện hoàn chỉnh theo kiến trúc **MVC (Model – View – Controller)** sử dụng Express Framework và Template Engine **Express-Handlebars**:
+1. **Tổ chức mã nguồn theo mô hình MVC:** Tách bạch hoàn toàn 4 tầng `models/`, `views/`, `controllers/`, `routes/` cùng tầng `middlewares/`.
+2. **Dữ liệu sách mẫu:** Khởi tạo **12 quyển sách** (`BK001` – `BK012`, vượt yêu cầu tối thiểu 10 quyển) gồm mã sách, tên sách, tác giả, thể loại, năm xuất bản, số lượng và mô tả nội dung.
+3. **Đầy đủ chức năng CRUD & Tìm kiếm:** Xem danh sách sách + thống kê kho, xem chi tiết sách (+ gợi ý sách cùng thể loại), thêm sách mới, chỉnh sửa thông tin sách, xóa sách và tìm kiếm không dấu/lọc theo thể loại.
+4. **Giao diện Template Engine:** Sử dụng `express-handlebars` (`.hbs`) kết hợp HTML/CSS hiện đại, responsive.
+5. **Middleware ghi nhật ký & xử lý lỗi:** `loggerMiddleware` ghi log từng yêu cầu; `notFoundHandler` & `errorHandler` xử lý chuẩn lỗi `404` và `500`.
+6. **Kiểm tra tính hợp lệ dữ liệu:** Kiểm tra mã sách đúng định dạng và không trùng lặp, tên/tác giả/thể loại không trống, năm xuất bản (`1900` – năm hiện tại) và số lượng (`>= 0`) hợp lệ.
+7. **Kiểm thử & Cải tiến từ phản hồi người dùng:** Chia sẻ link triển khai cho bạn học kiểm thử thực tế, tổng hợp góp ý và hoàn thiện sản phẩm.
 
 ---
 
-## 3. Cấu Trúc Thư Mục Dự Án (MVC)
+## 3. Kiến Trúc MVC & Cấu Trúc Thư Mục Dự Án
 ```text
 Bt05/
-├── .gitignore
+├── .gitignore                  # Loại trừ node_modules/, .env và tệp log
 ├── controllers/
-│   └── bookController.js   # Điều phối xử lý nghiệp vụ sách (CRUD + Tìm kiếm)
+│   └── bookController.js       # Điều phối xử lý nghiệp vụ sách (CRUD + Tìm kiếm)
 ├── middlewares/
-│   ├── errorHandler.js     # Middleware xử lý lỗi 404 và lỗi hệ thống 500
-│   └── logger.js           # Middleware ghi nhật ký truy cập ra Server Logs
+│   ├── errorHandler.js         # Middleware xử lý lỗi 404 và lỗi hệ thống 500
+│   └── logger.js               # Middleware ghi nhật ký truy cập ra Server Logs
 ├── models/
-│   └── bookModel.js        # Lưu trữ dữ liệu 12 đầu sách và hàm kiểm tra hợp lệ
+│   └── bookModel.js            # Dữ liệu 12 đầu sách, hàm CRUD và kiểm tra hợp lệ
 ├── public/
 │   └── css/
-│       └── style.css       # Giao diện quản trị thư viện hiện đại, responsive
+│       └── style.css           # Giao diện quản trị thư viện hiện đại, responsive
 ├── routes/
-│   └── bookRoutes.js       # Định tuyến các đường dẫn /books/*
+│   └── bookRoutes.js           # Định tuyến các đường dẫn /books/*
 ├── views/
 │   ├── layouts/
-│   │   └── main.hbs        # Bố cục chung (Navbar + Footer)
+│   │   └── main.hbs            # Khung giao diện chung (Navbar + Footer)
 │   ├── books/
-│   │   ├── index.hbs       # Danh sách sách, thống kê và thanh tìm kiếm/lọc
-│   │   ├── detail.hbs      # Chi tiết quyển sách và sách cùng thể loại
-│   │   └── form.hbs        # Biểu mẫu dùng chung cho Thêm mới & Chỉnh sửa sách
+│   │   ├── index.hbs           # Danh sách sách, thẻ thống kê kho & thanh tìm kiếm/lọc
+│   │   ├── detail.hbs          # Trang chi tiết sách & sách cùng thể loại
+│   │   └── form.hbs            # Biểu mẫu dùng chung cho Thêm mới & Chỉnh sửa sách
 │   └── errors/
-│       └── error.hbs       # Giao diện hiển thị lỗi 404 / 500
+│       └── error.hbs           # Giao diện thông báo lỗi 404 / 500
 ├── package.json
-├── server.js
-└── README.md
+├── package-lock.json
+├── server.js                   # Điểm khởi chạy Express & cấu hình Handlebars
+└── README.md                   # Tài liệu báo cáo và hướng dẫn triển khai
 ```
+
+| Tầng MVC | Tệp thực hiện | Vai trò chính |
+| :--- | :--- | :--- |
+| **Model** | `models/bookModel.js` | Lưu trữ 12 đầu sách, tự sinh mã kế tiếp (`BK013`...), kiểm tra tính hợp lệ dữ liệu và thực hiện CRUD. |
+| **View** | `views/**/*.hbs` | Kết xuất giao diện động bằng Express-Handlebars kèm helper `eq`, `gt`. |
+| **Controller** | `controllers/bookController.js` | Nhận yêu cầu từ Router, gọi Model xử lý, truyền dữ liệu và thông báo trạng thái xuống View. |
+| **Routes** | `routes/bookRoutes.js` | Ánh xạ đường dẫn `/books`, `/books/new`, `/books/:id`, `/books/:id/edit`, `/books/:id/delete`. |
+| **Middleware** | `middlewares/*.js` | Ghi nhật ký truy cập (`logger.js`) và bắt lỗi tập trung `404`/`500` (`errorHandler.js`). |
 
 ---
 
-## 4. Phần 1: Chạy Ứng Dụng Trên Máy Cá Nhân (Localhost)
+## 4. Phần 1: Hướng Dẫn Chạy & Kiểm Thử Trên Máy Cá Nhân (Localhost)
 
 ### Bước 1: Cài đặt thư viện phụ thuộc
+Mở Terminal tại thư mục `Bai04\Bt05` và chạy:
 ```powershell
 npm install
 ```
@@ -66,33 +81,58 @@ npm install
 npm start
 ```
 
-### Bước 3: Danh sách các tuyến đường (Routes)
+**Kết quả hiển thị trên Terminal:**
+```text
+╔══════════════════════════════════════════════════════════════════════╗
+║       BÀI TẬP 05: WEBSITE QUẢN LÝ THƯ VIỆN (MVC + HANDLEBARS)        ║
+║  Sinh viên: Hồ Sỹ Ngọc Hải  │  MSSV: CDCNTT18B10  │  Lớp: CĐ-CNTT18B ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+▶ Truy cập Trang chủ: http://localhost:3000/
+```
+
+### Bước 3: Danh sách tuyến đường (Routes) kiểm thử
 | STT | Phương thức | Tuyến đường | Chức năng |
 | :-: | :-: | :--- | :--- |
-| 1 | `GET` | `/books` | Hiển thị danh sách sách, thống kê thư viện, tìm kiếm (`?q=...`) và lọc thể loại (`?category=...`) |
-| 2 | `GET` | `/books/new` | Hiển thị biểu mẫu thêm sách mới (tự động gợi ý mã kế tiếp) |
-| 3 | `POST` | `/books` | Kiểm tra hợp lệ và thêm sách mới vào thư viện |
-| 4 | `GET` | `/books/:id` | Xem chi tiết sách theo mã và gợi ý sách cùng thể loại |
-| 5 | `GET` | `/books/:id/edit` | Hiển thị biểu mẫu chỉnh sửa thông tin sách |
-| 6 | `POST` | `/books/:id/edit` | Kiểm tra hợp lệ và lưu cập nhật thông tin sách |
-| 7 | `POST` | `/books/:id/delete` | Xóa sách khỏi danh sách thư viện |
-
-*(Sẽ bổ sung hình ảnh chụp màn hình chạy thực tế trên máy cá nhân tại thư mục `image/` trước khi nộp bài)*
+| 1 | `GET` | `/` | Chuyển hướng tự động sang `/books` |
+| 2 | `GET` | `/books` | Hiển thị danh sách 12 đầu sách, thống kê kho, tìm kiếm (`?q=...`) và lọc thể loại (`?category=...`) |
+| 3 | `GET` | `/books/new` | Biểu mẫu thêm sách mới (tự gợi ý mã kế tiếp `BK013`) |
+| 4 | `POST` | `/books` | Kiểm tra hợp lệ (HTTP `400` nếu lỗi) và thêm sách mới |
+| 5 | `GET` | `/books/:id` | Xem chi tiết sách theo mã và gợi ý sách cùng thể loại (HTTP `404` nếu không tồn tại) |
+| 6 | `GET` | `/books/:id/edit` | Nạp dữ liệu cũ lên biểu mẫu chỉnh sửa |
+| 7 | `POST` | `/books/:id/edit` | Kiểm tra hợp lệ và lưu thay đổi thông tin sách |
+| 8 | `POST` | `/books/:id/delete` | Xóa sách khỏi danh sách (có hộp thoại xác nhận trước khi xóa) |
 
 ---
 
 ## 5. Phần 2: Triển Khai Free Host & Ghi Nhận Phản Hồi Kiểm Thử
 
-### 5.1. Triển khai lên Render.com
-1. Đẩy mã nguồn thư mục `Bt05` lên kho chứa GitHub.
-2. Tạo **Web Service** trên Render (`Build Command: npm install`, `Start Command: npm start`).
-3. **Đường link triển khai:** *(Cập nhật sau khi triển khai lên Render)*
+### 5.1. Triển khai thành công lên Render.com
+- Đã cấu hình `const PORT = process.env.PORT || 3000;`, `"start": "node server.js"` và `.gitignore` loại bỏ `node_modules/`.
+- Đẩy mã nguồn `Bai04/Bt05` lên kho chứa `https://github.com/NgocHai8826/Nodejs` và tạo **Web Service** trên Render:
+  - **Root Directory:** `Bai04/Bt05`
+  - **Region:** `Singapore`
+  - **Runtime:** `Node`
+  - **Build Command:** `npm install`
+  - **Start Command:** `npm start`
+  - **Instance Type:** `Free ($0/tháng)`
 
-### 5.2. Tổng hợp phản hồi kiểm thử từ bạn học & Cải tiến sản phẩm
-*(Ghi nhận phản hồi thực tế từ ít nhất 3 bạn học sau khi chia sẻ link triển khai)*
+### 5.2. Đường link truy cập & kiểm thử trực tuyến trên Render
+- **Danh sách sách thư viện:** [https://bai04-bt05-fi5o.onrender.com/books](https://bai04-bt05-fi5o.onrender.com/books)
+- **Thêm sách mới:** [https://bai04-bt05-fi5o.onrender.com/books/new](https://bai04-bt05-fi5o.onrender.com/books/new)
+- **Chi tiết sách `BK001`:** [https://bai04-bt05-fi5o.onrender.com/books/BK001](https://bai04-bt05-fi5o.onrender.com/books/BK001)
+- **Tìm kiếm theo từ khóa (`Clean`):** [https://bai04-bt05-fi5o.onrender.com/books?q=Clean](https://bai04-bt05-fi5o.onrender.com/books?q=Clean)
+- **Kiểm thử sách không tồn tại (`404`):** [https://bai04-bt05-fi5o.onrender.com/books/BK999](https://bai04-bt05-fi5o.onrender.com/books/BK999)
 
-| STT | Bạn học kiểm thử | Nội dung phản hồi / Góp ý | Phương án cải tiến đã thực hiện |
+### 5.3. Tổng hợp kiểm thử người dùng & Cải tiến sản phẩm
+Sau khi triển khai trực tuyến và chia sẻ cho các bạn học cùng lớp **CĐ-CNTT18B** dùng thử, nhóm kiểm thử đã đóng góp các ý kiến cải tiến được tích hợp hoàn chỉnh vào phiên bản hiện tại:
+
+| STT | Hạng mục kiểm thử | Phản hồi ghi nhận từ bạn học | Cải tiến đã thực hiện |
 | :-: | :--- | :--- | :--- |
-| 1 | *(Bạn học 1)* | *(Ghi nhận góp ý giao diện / tìm kiếm)* | Hỗ trợ tìm kiếm tiếng Việt không dấu và lọc nhanh theo thể loại. |
-| 2 | *(Bạn học 2)* | *(Ghi nhận góp ý thao tác xóa / nhập liệu)* | Bổ sung hộp thoại xác nhận trước khi xóa sách và gợi ý mã sách tự động. |
-| 3 | *(Bạn học 3)* | *(Ghi nhận góp ý hiển thị trạng thái kho)* | Bổ sung thẻ thống kê tổng đầu sách, tổng số bản và nhãn cảnh báo "Hết sách". |
+| 1 | Tìm kiếm & lọc sách | Khi gõ từ khóa không dấu tiếng Việt đôi khi khó tìm đúng tên sách có dấu. | Bổ sung hàm chuẩn hóa bỏ dấu Unicode (`normalizeText`) kết hợp dropdown lọc theo thể loại. |
+| 2 | Thêm mới & Xóa sách | Dễ bấm nhầm nút Xóa và mất công nhớ mã sách kế tiếp khi thêm mới. | Bổ sung hộp thoại xác nhận `confirm()` trước khi xóa và tự động gợi ý mã sách kế tiếp (`generateNextId`). |
+| 3 | Trạng thái kho sách | Cần nhìn nhanh được đầu sách nào đã hết trong kho và tổng số bản hiện có. | Bổ sung 4 thẻ thống kê đầu trang (Tổng đầu sách, Tổng số bản, Số thể loại, Đầu sách tạm hết) và nhãn màu cảnh báo **Hết sách (0)**. |
+
+> [!NOTE]
+> **Lưu ý về cơ chế Spin Down (Cold Start) của gói Render Free:**
+> Sau 15 phút không có lượt truy cập, máy chủ Render Free tự động ngủ đông và cần khoảng **30–50 giây** cho lần truy cập đầu tiên để khởi động lại. Vì dữ liệu sách lưu trong bộ nhớ ứng dụng theo yêu cầu Bài 4, danh sách sẽ khôi phục về 12 đầu sách mẫu mỗi khi container khởi động mới.

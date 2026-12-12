@@ -1,0 +1,26 @@
+{
+  "name": "quanlycv-restful-api",
+  "version": "1.0.0",
+  "description": "RESTful API quan ly cong viec ca nhan voi Node.js, Express va MongoDB - Bai 5",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api",
+    "task-manager"
+  ],
+  "author": "Hồ Sỹ Ngọc Hải - CDCNTT18B10",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

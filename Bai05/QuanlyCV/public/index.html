@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Quản Lý Lịch Tập Luyện & Sức Khỏe Cá Nhân</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        🏃 FitTrack Personal
+        <span class="badge">CDCNTT18B10</span>
+      </a>
+      <div class="nav-links">
+        <a href="/api/tasks" target="_blank" class="btn btn-outline btn-sm">GET /api/tasks</a>
+        <a href="/api/tasks/stats" target="_blank" class="btn btn-outline btn-sm">GET /api/tasks/stats</a>
+        <a href="/api/health" target="_blank" class="btn btn-outline btn-sm">GET /api/health</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section class="hero" style="background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #0ea5e9 100%);">
+      <h1>Quản Lý Lịch Tập Luyện & Sức Khỏe Cá Nhân</h1>
+      <p>Theo dõi kế hoạch tập thể lực, dinh dưỡng, giấc ngủ và lịch khám sức khỏe hằng ngày với Node.js, Express và MongoDB — hỗ trợ lọc trạng thái, mức độ ưu tiên, cảnh báo quá hạn và thống kê tự động.</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tổng kế hoạch</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Đã hoàn thành</div>
+        <div class="stat-value" id="stat-completed" style="color: var(--success);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Đang thực hiện</div>
+        <div class="stat-value" id="stat-progress" style="color: var(--accent);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ưu tiên cao</div>
+        <div class="stat-value" id="stat-high" style="color: var(--warning);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Quá hạn</div>
+        <div class="stat-value" id="stat-overdue" style="color: var(--danger);">0</div>
+      </div>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-head">
+        <span>💪 Tiến độ hoàn thành mục tiêu sức khỏe</span>
+        <span id="progress-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card form-card">
+        <div class="card-title">
+          <span id="form-heading">➕ Thêm Kế Hoạch Mới</span>
+        </div>
+        <div id="form-alert" class="alert"></div>
+        <form id="task-form">
+          <input type="hidden" id="task-id">
+          <div class="form-group">
+            <label for="title">Tên hoạt động / mục tiêu *</label>
+            <input type="text" id="title" class="form-control" placeholder="VD: Chạy bộ 5km buổi sáng..." required>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="category">Danh mục</label>
+              <select id="category" class="form-control">
+                <option value="">Chọn danh mục</option>
+                <option value="Thể lực">Thể lực</option>
+                <option value="Dinh dưỡng">Dinh dưỡng</option>
+                <option value="Giấc ngủ">Giấc ngủ</option>
+                <option value="Thư giãn">Thư giãn</option>
+                <option value="Khám sức khỏe">Khám sức khỏe</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="durationMinutes">Thời lượng phút</label>
+              <input type="number" id="durationMinutes" min="0" max="1440" class="form-control" placeholder="VD: 45">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="targetNote">Mục tiêu cụ thể</label>
+              <input type="text" id="targetNote" class="form-control" placeholder="VD: 5 km, 2.5 lít nước">
+            </div>
+            <div class="form-group">
+              <label for="dueDate">Hạn hoàn thành *</label>
+              <input type="date" id="dueDate" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="description">Ghi chú chi tiết</label>
+            <textarea id="description" rows="3" class="form-control" placeholder="Bài tập cụ thể, lưu ý kỹ thuật hoặc thực đơn..."></textarea>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="priority">Mức độ ưu tiên</label>
+              <select id="priority" class="form-control">
+                <option value="low">Thấp</option>
+                <option value="medium" selected>Trung bình</option>
+                <option value="high">Cao</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="status">Trạng thái</label>
+              <select id="status" class="form-control">
+                <option value="pending" selected>Chờ thực hiện</option>
+                <option value="in_progress">Đang thực hiện</option>
+                <option value="completed">Đã hoàn thành</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <button type="submit" class="btn btn-primary" id="submit-btn">💾 Lưu kế hoạch</button>
+            <button type="button" class="btn btn-outline" id="reset-btn">↺ Nhập mới</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>🗓️ Danh Sách Lịch Tập & Sức Khỏe</span>
+          </div>
+
+          <form id="search-form" class="search-row">
+            <input type="text" id="search-input" class="form-control" placeholder="Tìm theo tên hoạt động, danh mục hoặc mục tiêu...">
+            <button type="submit" class="btn btn-primary btn-sm">🔎 Tìm</button>
+            <button type="button" id="clear-search" class="btn btn-outline btn-sm">↺</button>
+          </form>
+
+          <div class="filter-bar">
+            <button class="btn btn-outline btn-sm active" data-url="/api/tasks">Tất cả</button>
+            <button class="btn btn-outline btn-sm" data-url="/api/tasks?status=completed">Đã hoàn thành</button>
+            <button class="btn btn-outline btn-sm" data-url="/api/tasks?priority=high">Ưu tiên cao</button>
+            <button class="btn btn-outline btn-sm" data-url="/api/tasks?overdue=true">⚠️ Quá hạn</button>
+            <button class="btn btn-outline btn-sm" data-url="/api/tasks?status=in_progress">Đang thực hiện</button>
+            <button class="btn btn-outline btn-sm" data-url="/api/tasks?status=pending">Chờ thực hiện</button>
+          </div>
+
+          <div id="task-list" class="task-list">
+            <p style="color: var(--text-muted);">Đang tải dữ liệu từ MongoDB...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Hồ Sỹ Ngọc Hải</strong> · MSSV: <strong>CDCNTT18B10</strong> · Lớp: <strong>CĐ-CNTT18B</strong></p>
+    <p>Bài 5: RESTful API Quản Lý Lịch Tập Luyện & Sức Khỏe Cá Nhân</p>
+  </footer>
+
+  <script>
+    let currentEndpoint = '/api/tasks';
+
+    const priorityLabels = { high: 'Ưu tiên cao', medium: 'Trung bình', low: 'Thấp' };
+    const statusLabels = { completed: 'Đã hoàn thành', in_progress: 'Đang thực hiện', pending: 'Chờ thực hiện' };
+
+    function showAlert(message, isError = false) {
+      const box = document.getElementById('form-alert');
+      box.textContent = message;
+      box.className = 'alert show ' + (isError ? 'alert-err' : 'alert-ok');
+      setTimeout(() => box.classList.remove('show'), 4500);
+    }
+
+    function escapeHtml(text = '') {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function refreshStats() {
+      const res = await fetch('/api/tasks/stats');
+      const json = await res.json();
+      if (!json.success) return;
+      const d = json.data;
+      document.getElementById('stat-total').textContent = d.total;
+      document.getElementById('stat-completed').textContent = d.byStatus.completed;
+      document.getElementById('stat-progress').textContent = d.byStatus.in_progress;
+      document.getElementById('stat-high').textContent = d.byPriority.high;
+      document.getElementById('stat-overdue').textContent = d.overdue;
+      document.getElementById('progress-label').textContent = `${d.completionRate}% · ${d.byStatus.completed}/${d.total} mục tiêu · Tổng ${d.totalMinutes} phút`;
+      document.getElementById('progress-fill').style.width = `${d.completionRate}%`;
+    }
+
+    async function loadTasks(url = currentEndpoint) {
+      currentEndpoint = url;
+
+      const res = await fetch(url);
+      const json = await res.json();
+
+      const container = document.getElementById('task-list');
+      if (!json.success || !json.data.length) {
+        container.innerHTML = '<p style="color: var(--text-muted); padding: 12px 0;">Không có kế hoạch nào khớp bộ lọc hiện tại.</p>';
+        return;
+      }
+
+      const now = Date.now();
+      container.innerHTML = json.data.map((task) => {
+        const dueDateObj = task.dueDate ? new Date(task.dueDate) : null;
+        const due = dueDateObj ? dueDateObj.toLocaleDateString('vi-VN') : '—';
+        const isOverdue = task.status !== 'completed' && dueDateObj && dueDateObj.getTime() < now;
+        const cardClass = isOverdue ? 'is-overdue' : (task.status === 'completed' ? 'is-completed' : '');
+
+        const hasSpecs = task.category || task.targetNote || (task.durationMinutes !== null && task.durationMinutes !== undefined);
+        const specsHtml = hasSpecs
+          ? `<div class="task-specs">
+              ${task.category ? `<span>🏷️ <strong>Danh mục:</strong> ${escapeHtml(task.category)}</span>` : ''}
+              ${task.targetNote ? `<span>🎯 <strong>Mục tiêu:</strong> ${escapeHtml(task.targetNote)}</span>` : ''}
+              ${task.durationMinutes !== null && task.durationMinutes !== undefined ? `<span>⏱️ <strong>Thời lượng:</strong> ${task.durationMinutes} phút</span>` : ''}
+            </div>`
+          : '';
+
+        return `
+          <article class="task-item ${cardClass}">
+            <div class="task-content">
+              <h3>${escapeHtml(task.title)}</h3>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">${escapeHtml(task.description || 'Chưa có ghi chú chi tiết.')}</p>
+              ${specsHtml}
+              <div class="task-meta">
+                <span class="pill prio-${task.priority}">${priorityLabels[task.priority] || task.priority}</span>
+                <span class="pill st-${task.status}">${statusLabels[task.status] || task.status}</span>
+                ${isOverdue ? '<span class="pill st-overdue">⚠️ Quá hạn</span>' : ''}
+                <span style="color: var(--text-muted);">📅 Hạn: <strong>${due}</strong></span>
+              </div>
+            </div>
+            <div class="task-actions">
+              ${task.status !== 'completed' ? `<button class="btn btn-ok btn-sm" onclick="markCompleted('${task._id}')">✔ Xong</button>` : ''}
+              <button class="btn btn-warn btn-sm" onclick="editTask('${task._id}')">Sửa</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteTask('${task._id}')">Xóa</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function markCompleted(id) {
+      const res = await fetch(`/api/tasks/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'completed' })
+      });
+      const json = await res.json();
+      if (json.success) {
+        showAlert('✔ Đã đánh dấu hoàn thành mục tiêu!');
+        await Promise.all([loadTasks(currentEndpoint), refreshStats()]);
+      }
+    }
+
+    async function editTask(id) {
+      const res = await fetch(`/api/tasks/${id}`);
+      const json = await res.json();
+      if (!json.success) return;
+
+      const t = json.data;
+      document.getElementById('task-id').value = t._id;
+      document.getElementById('title').value = t.title;
+      document.getElementById('category').value = t.category || '';
+      document.getElementById('durationMinutes').value = t.durationMinutes !== null && t.durationMinutes !== undefined ? t.durationMinutes : '';
+      document.getElementById('targetNote').value = t.targetNote || '';
+      document.getElementById('description').value = t.description || '';
+      document.getElementById('dueDate').value = t.dueDate ? t.dueDate.slice(0, 10) : '';
+      document.getElementById('priority').value = t.priority;
+      document.getElementById('status').value = t.status;
+      document.getElementById('form-heading').textContent = '✏️ Cập Nhật Kế Hoạch';
+      document.getElementById('submit-btn').textContent = '💾 Cập nhật';
+    }
+
+    async function deleteTask(id) {
+      if (!confirm('Bạn có chắc muốn xóa kế hoạch này?')) return;
+      const res = await fetch(`/api/tasks/${id}`, { method: 'DELETE' });
+      const json = await res.json();
+      if (json.success) {
+        showAlert('🗑️ Đã xóa kế hoạch thành công!');
+        await Promise.all([loadTasks(currentEndpoint), refreshStats()]);
+      } else {
+        showAlert(json.message || 'Xóa thất bại', true);
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('task-form').reset();
+      document.getElementById('task-id').value = '';
+      document.getElementById('form-heading').textContent = '➕ Thêm Kế Hoạch Mới';
+      document.getElementById('submit-btn').textContent = '💾 Lưu kế hoạch';
+    }
+
+    document.getElementById('reset-btn').addEventListener('click', resetForm);
+
+    document.getElementById('task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('task-id').value.trim();
+      const rawDuration = document.getElementById('durationMinutes').value.trim();
+      const payload = {
+        title: document.getElementById('title').value,
+        category: document.getElementById('category').value,
+        targetNote: document.getElementById('targetNote').value,
+        durationMinutes: rawDuration === '' ? null : Number(rawDuration),
+        description: document.getElementById('description').value,
+        dueDate: document.getElementById('dueDate').value,
+        priority: document.getElementById('priority').value,
+        status: document.getElementById('status').value
+      };
+
+      const url = id ? `/api/tasks/${id}` : '/api/tasks';
+      const method = id ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+
+      if (json.success) {
+        showAlert(json.message || 'Thao tác thành công!');
+        resetForm();
+        await Promise.all([loadTasks(currentEndpoint), refreshStats()]);
+      } else {
+        showAlert((json.errors && json.errors.join(' | ')) || json.message || 'Có lỗi xảy ra', true);
+      }
+    });
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('search-input').value.trim();
+      document.querySelectorAll('.filter-bar button').forEach((b) => b.classList.remove('active'));
+      if (!q) {
+        document.querySelector('.filter-bar button[data-url="/api/tasks"]').classList.add('active');
+        return loadTasks('/api/tasks');
+      }
+      loadTasks(`/api/tasks?search=${encodeURIComponent(q)}`);
+    });
+
+    document.getElementById('clear-search').addEventListener('click', () => {
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.filter-bar button').forEach((b) => b.classList.remove('active'));
+      document.querySelector('.filter-bar button[data-url="/api/tasks"]').classList.add('active');
+      loadTasks('/api/tasks');
+    });
+
+    document.querySelectorAll('.filter-bar button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('search-input').value = '';
+        document.querySelectorAll('.filter-bar button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadTasks(btn.dataset.url);
+      });
+    });
+
+    Promise.all([loadTasks('/api/tasks'), refreshStats()]);
+  </script>
+</body>
+</html>
