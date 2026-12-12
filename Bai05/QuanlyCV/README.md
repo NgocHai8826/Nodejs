@@ -12,7 +12,6 @@
 - **Khóa học:** Phát triển ứng dụng hướng máy chủ
 - **Bài học:** Bài 5 — Xây dựng ứng dụng web hướng máy chủ
 - **Bài tập:** Bài tập. Xây dựng RESTful API quản lý công việc cá nhân
-- **Điểm tối đa:** 10.0 điểm
 
 ---
 
