@@ -70,12 +70,10 @@ QuanlyCV/
 │   ├── postman-09-error-400-post.png
 │   ├── postman-10-error-400-invalid-id.png
 │   ├── postman-11-error-404-not-found.png
-│   ├── step1-terminal-seed-start.png
 │   ├── step2-web-ui.png
 │   ├── step3-filter-completed.png
 │   ├── step4-filter-high.png
-│   ├── step5-api-tasks-json.png
-│   └── step6-api-test-400-404.png
+│   └── step5-api-tasks-json.png
 ├── middlewares/
 │   ├── errorHandler.js               # Middleware xử lý lỗi 400 / 404 / 500 chuẩn JSON
 │   └── logger.js                     # Middleware ghi nhật ký truy cập API (Server Logs)
@@ -129,8 +127,6 @@ npm start
 
 ▶ Truy cập Trang chủ: http://localhost:3000/
 ```
-
-![Ảnh Terminal chạy npm run seed và npm start trên localhost](image/step1-terminal-seed-start.png)
 
 ### Bước 4: Kiểm thử đầy đủ các API bằng Postman
 1. Mở **Postman** → bấm **Import** → chọn tệp `QuanlyCV.postman_collection.json`.
@@ -219,9 +215,6 @@ npm start
 
 4. **Chuyển sang Giao diện API & kiểm thử endpoint trực tiếp (`http://localhost:3000/?view=api`):**
 ![Giao diện chuyển đổi và phản hồi JSON RESTful API của QuanlyCV trên localhost](image/step5-api-tasks-json.png)
-
-5. **Kiểm thử các trường hợp lỗi `400 Bad Request` / `404 Not Found` và kết quả cuối cùng trên `localhost`:**
-![Kiểm thử xử lý lỗi API chuẩn JSON 400 và 404 trên localhost](image/step6-api-test-400-404.png)
 
 ---
 
