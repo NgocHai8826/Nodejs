@@ -53,7 +53,23 @@ QuanlyCV/
 │   └── db.js                         # Kết nối cơ sở dữ liệu MongoDB qua Mongoose
 ├── controllers/
 │   └── taskController.js             # Xử lý CRUD, lọc status/priority/overdue & Aggregation stats
-├── image/                            # Ảnh chụp Terminal & kết quả kiểm thử API/UI trên localhost
+├── image/                            # Ảnh chụp Terminal, Postman & kết quả kiểm thử API/UI
+│   ├── postman-01-get-health.png
+│   ├── postman-02-get-tasks.png
+│   ├── postman-02b-get-tasks-part2.png
+│   ├── postman-02c-get-tasks-part3.png
+│   ├── postman-02d-get-tasks-part4.png
+│   ├── postman-02e-get-tasks-part5.png
+│   ├── postman-02f-get-tasks-part6.png
+│   ├── postman-03-get-by-id.png
+│   ├── postman-04-get-stats.png
+│   ├── postman-05-post-create.png
+│   ├── postman-06-put-update.png
+│   ├── postman-07-patch-status.png
+│   ├── postman-08-delete.png
+│   ├── postman-09-error-400-post.png
+│   ├── postman-10-error-400-invalid-id.png
+│   ├── postman-11-error-404-not-found.png
 │   ├── step1-terminal-seed-start.png
 │   ├── step2-web-ui.png
 │   ├── step3-filter-completed.png
@@ -149,6 +165,46 @@ npm start
   "status": "in_progress"
 }
 ```
+
+#### Ảnh chụp kết quả kiểm thử thực tế bằng Postman (theo thứ tự GET, POST, PUT, PATCH, DELETE và 3 lỗi)
+
+**1. GET — Kiểm tra sức khỏe máy chủ & kết nối MongoDB (`GET /api/health` → `200 OK`):**
+![Postman GET /api/health 200 OK](image/postman-01-get-health.png)
+
+**2. GET — Lấy danh sách toàn bộ công việc (`GET /api/tasks` → `200 OK`):**
+![Postman GET /api/tasks 200 OK - Phần 1](image/postman-02-get-tasks.png)
+![Postman GET /api/tasks 200 OK - Phần 2](image/postman-02b-get-tasks-part2.png)
+![Postman GET /api/tasks 200 OK - Phần 3](image/postman-02c-get-tasks-part3.png)
+![Postman GET /api/tasks 200 OK - Phần 4](image/postman-02d-get-tasks-part4.png)
+![Postman GET /api/tasks 200 OK - Phần 5](image/postman-02e-get-tasks-part5.png)
+![Postman GET /api/tasks 200 OK - Phần 6](image/postman-02f-get-tasks-part6.png)
+
+**3. GET — Xem chi tiết một công việc theo ObjectId (`GET /api/tasks/:id` → `200 OK`):**
+![Postman GET /api/tasks/:id 200 OK](image/postman-03-get-by-id.png)
+
+**4. GET — Thống kê tổng hợp (`GET /api/tasks/stats` → `200 OK`):**
+![Postman GET /api/tasks/stats 200 OK](image/postman-04-get-stats.png)
+
+**5. POST — Thêm công việc mới (`POST /api/tasks` → `201 Created`):**
+![Postman POST /api/tasks 201 Created](image/postman-05-post-create.png)
+
+**6. PUT — Cập nhật thông tin công việc (`PUT /api/tasks/:id` → `200 OK`):**
+![Postman PUT /api/tasks/:id 200 OK](image/postman-06-put-update.png)
+
+**7. PATCH — Cập nhật nhanh trạng thái (`PATCH /api/tasks/:id/status` → `200 OK`):**
+![Postman PATCH /api/tasks/:id/status 200 OK](image/postman-07-patch-status.png)
+
+**8. DELETE — Xóa công việc (`DELETE /api/tasks/:id` → `200 OK`):**
+![Postman DELETE /api/tasks/:id 200 OK](image/postman-08-delete.png)
+
+**9. [Lỗi 1] POST thiếu dữ liệu bắt buộc (`POST /api/tasks` → `400 Bad Request`):**
+![Postman POST /api/tasks 400 Bad Request](image/postman-09-error-400-post.png)
+
+**10. [Lỗi 2] Sai định dạng ObjectId (`GET /api/tasks/id-khong-hop-le123` → `400 Bad Request`):**
+![Postman GET /api/tasks/id-khong-hop-le123 400 Bad Request](image/postman-10-error-400-invalid-id.png)
+
+**11. [Lỗi 3] ObjectId hợp lệ nhưng không tồn tại (`GET /api/tasks/65a000000000000000000000` → `404 Not Found`):**
+![Postman GET /api/tasks/65a000000000000000000000 404 Not Found](image/postman-11-error-404-not-found.png)
 
 ### Bước 5: Hình ảnh chạy từng bước & Kết quả cuối cùng trên máy cá nhân (`localhost`)
 
