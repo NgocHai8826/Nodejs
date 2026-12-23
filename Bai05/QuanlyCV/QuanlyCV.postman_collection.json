@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Bai05 - FitTrack Lich Tap Luyen & Suc Khoe RESTful API (Ho Sy Ngoc Hai)",
-    "description": "Bộ sưu tập kiểm thử toàn bộ RESTful API quản lý lịch tập luyện & sức khỏe cá nhân (200, 201, 400, 404).",
+    "description": "Bộ sưu tập kiểm thử đầy đủ toàn bộ RESTful API quản lý lịch tập luyện & sức khỏe cá nhân (200, 201, 400, 404), bao gồm cả trường hợp hợp lệ và dữ liệu không hợp lệ.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -16,137 +16,243 @@
   ],
   "item": [
     {
-      "name": "1. GET - Lấy danh sách kế hoạch sức khỏe (200)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks"
-      }
-    },
-    {
-      "name": "2. POST - Thêm kế hoạch tập luyện mới hợp lệ (201)",
-      "event": [
+      "name": "01. Trường hợp hợp lệ (200 / 201)",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
-              "const json = pm.response.json();",
-              "if (json.data && json.data._id) { pm.collectionVariables.set('taskId', json.data._id); }"
-            ]
+          "name": "01. GET - Kiểm tra trạng thái API & MongoDB (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "02. GET - Lấy danh sách kế hoạch sức khỏe (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        },
+        {
+          "name": "03. POST - Thêm kế hoạch tập luyện mới hợp lệ (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data._id) { pm.collectionVariables.set('taskId', json.data._id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bơi lội 1000m cuối tuần\",\n  \"description\": \"Tập bơi ếch và bơi sải tăng dung tích phổi, giãn cơ toàn thân\",\n  \"category\": \"Thể lực\",\n  \"targetNote\": \"1000m · 20 vòng hồ\",\n  \"durationMinutes\": 45,\n  \"dueDate\": \"2026-12-28\",\n  \"priority\": \"high\",\n  \"status\": \"in_progress\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        },
+        {
+          "name": "04. GET - Xem chi tiết kế hoạch theo ID (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "05. PUT - Cập nhật kế hoạch theo ID (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bơi lội 1200m cuối tuần\",\n  \"durationMinutes\": 55,\n  \"priority\": \"high\",\n  \"status\": \"in_progress\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "06. PATCH - Cập nhật nhanh trạng thái (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}/status"
+          }
+        },
+        {
+          "name": "07. GET - Lọc kế hoạch đã hoàn thành (?status=completed) (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks?status=completed"
+          }
+        },
+        {
+          "name": "08. GET - Lọc kế hoạch ưu tiên cao (?priority=high) (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks?priority=high"
+          }
+        },
+        {
+          "name": "09. GET - Thống kê tổng hợp Aggregation (/api/tasks/stats) (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/stats"
+          }
+        },
+        {
+          "name": "10. DELETE - Xóa kế hoạch theo ID (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
           }
         }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Bơi lội 1000m cuối tuần\",\n  \"description\": \"Tập bơi ếch và bơi sải tăng dung tích phổi, giãn cơ toàn thân\",\n  \"category\": \"Thể lực\",\n  \"targetNote\": \"1000m · 20 vòng hồ\",\n  \"durationMinutes\": 45,\n  \"dueDate\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"status\": \"in_progress\"\n}"
+      ]
+    },
+    {
+      "name": "02. Dữ liệu không hợp lệ & Lỗi (400 / 404)",
+      "item": [
+        {
+          "name": "11. [LỖI 400] GET - Tham số lọc status không hợp lệ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks?status=done_sai"
+          }
         },
-        "url": "{{baseUrl}}/api/tasks"
-      }
-    },
-    {
-      "name": "3. GET - Xem chi tiết kế hoạch theo ID (200)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
-      }
-    },
-    {
-      "name": "4. PUT - Cập nhật kế hoạch theo ID (200)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Bơi lội 1200m cuối tuần\",\n  \"durationMinutes\": 55,\n  \"priority\": \"high\",\n  \"status\": \"completed\"\n}"
+        {
+          "name": "12. [LỖI 400] GET - Tham số lọc priority không hợp lệ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks?priority=urgent"
+          }
         },
-        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
-      }
-    },
-    {
-      "name": "5. PATCH - Cập nhật nhanh trạng thái (200)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"completed\"\n}"
+        {
+          "name": "13. [LỖI 400] GET - Sai định dạng ObjectId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/id-khong-hop-le-123"
+          }
         },
-        "url": "{{baseUrl}}/api/tasks/{{taskId}}/status"
-      }
-    },
-    {
-      "name": "6. GET - Lọc kế hoạch đã hoàn thành (?status=completed)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks?status=completed"
-      }
-    },
-    {
-      "name": "7. GET - Lọc kế hoạch ưu tiên cao (?priority=high)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks?priority=high"
-      }
-    },
-    {
-      "name": "8. GET - Thống kê tổng hợp MongoDB Aggregation (/api/tasks/stats)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks/stats"
-      }
-    },
-    {
-      "name": "9. DELETE - Xóa kế hoạch theo ID (200)",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
-      }
-    },
-    {
-      "name": "10. [TEST LỖI 400] POST - Dữ liệu không hợp lệ",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"\",\n  \"durationMinutes\": -20,\n  \"dueDate\": \"ngay-khong-hop-le\",\n  \"priority\": \"urgent\",\n  \"status\": \"unknown\"\n}"
+        {
+          "name": "14. [LỖI 404] GET - Không tìm thấy ObjectId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
+          }
         },
-        "url": "{{baseUrl}}/api/tasks"
-      }
-    },
-    {
-      "name": "11. [TEST LỖI 400] GET - Sai định dạng ObjectId",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks/id-khong-hop-le-123"
-      }
-    },
-    {
-      "name": "12. [TEST LỖI 404] GET - Không tìm thấy ObjectId",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
-      }
+        {
+          "name": "15. [LỖI 400] POST - Dữ liệu không hợp lệ (thiếu title, sai ngày/phút)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"durationMinutes\": -20,\n  \"dueDate\": \"ngay-khong-hop-le\",\n  \"priority\": \"urgent\",\n  \"status\": \"unknown\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        },
+        {
+          "name": "16. [LỖI 400] PUT - Body rỗng / không có trường hợp lệ",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
+          }
+        },
+        {
+          "name": "17. [LỖI 400] PUT - Sai định dạng ngày & thời lượng > 1440 phút",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"32-13-2026\",\n  \"durationMinutes\": 2000\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
+          }
+        },
+        {
+          "name": "18. [LỖI 404] PUT - Không tìm thấy ObjectId để cập nhật",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cập nhật thử\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
+          }
+        },
+        {
+          "name": "19. [LỖI 400] PATCH - Trạng thái không hợp lệ",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"invalid_status\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000/status"
+          }
+        },
+        {
+          "name": "20. [LỖI 400] DELETE - Sai định dạng ObjectId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/id-khong-hop-le-123"
+          }
+        },
+        {
+          "name": "21. [LỖI 404] DELETE - Không tìm thấy ObjectId để xóa",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/65a000000000000000000000"
+          }
+        }
+      ]
     }
   ]
 }
