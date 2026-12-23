@@ -513,19 +513,6 @@
     // ==========================
     let cachedTasksForApi = [];
     let lastRawJsonText = '';
-    let lastRawBlobUrl = '';
-    let lastRawMethod = 'GET';
-    let lastRawUrl = '/api/tasks';
-
-    function setRawJsonBlob(rawText) {
-      if (lastRawBlobUrl) {
-        URL.revokeObjectURL(lastRawBlobUrl);
-        lastRawBlobUrl = '';
-      }
-      const blob = new Blob([rawText], { type: 'application/json;charset=utf-8' });
-      lastRawBlobUrl = URL.createObjectURL(blob);
-      return lastRawBlobUrl;
-    }
 
     const BODY_PRESETS = {
       create: {
@@ -594,17 +581,9 @@
       const urlVal = document.getElementById('api-url').value.trim() || '/api/tasks';
       const normalizedUrl = urlVal.startsWith('/') ? urlVal : `/${urlVal}`;
       const rawLink = document.getElementById('api-raw-link');
-      rawLink.style.display = 'inline-flex';
-      if (m === 'GET') {
-        rawLink.href = normalizedUrl;
-        rawLink.title = 'Mở phản hồi JSON gốc trong tab mới';
-      } else if (lastRawBlobUrl && lastRawMethod === m && lastRawUrl === normalizedUrl) {
-        rawLink.href = lastRawBlobUrl;
-        rawLink.title = `Mở JSON gốc phản hồi của ${m} ${normalizedUrl} trong tab mới`;
-      } else {
-        rawLink.href = '#';
-        rawLink.title = `Bấm "Gửi Request" để lấy JSON gốc của ${m} ${normalizedUrl}`;
-      }
+      rawLink.href = normalizedUrl;
+      rawLink.style.display = m === 'GET' ? 'inline-flex' : 'none';
+      rawLink.title = 'Mở phản hồi JSON gốc trong tab mới';
     }
 
     async function refreshApiTaskOptions() {
@@ -665,11 +644,6 @@
         } catch {}
 
         lastRawJsonText = formatted;
-        lastRawMethod = method;
-        lastRawUrl = url;
-        setRawJsonBlob(formatted);
-        updateMethodAppearance();
-
         jsonCode.innerHTML = syntaxHighlightJson(formatted);
         respStatus.textContent = `HTTP ${res.status} ${res.statusText || ''}`.trim();
         respStatus.className = 'http-badge ' + (res.status >= 500 ? 'http-5xx' : res.status >= 400 ? 'http-4xx' : 'http-2xx');
@@ -681,10 +655,6 @@
         }
       } catch (err) {
         lastRawJsonText = JSON.stringify({ error: err.message }, null, 2);
-        lastRawMethod = method;
-        lastRawUrl = url;
-        setRawJsonBlob(lastRawJsonText);
-        updateMethodAppearance();
 
         jsonCode.innerHTML = syntaxHighlightJson(lastRawJsonText);
         respStatus.textContent = 'Lỗi kết nối';
@@ -783,16 +753,6 @@
         setTimeout(() => { btn.textContent = '📋 Copy URL'; }, 1800);
       } catch {
         prompt('Sao chép URL API thật này để dán vào Postman:', fullUrl);
-      }
-    });
-
-    document.getElementById('api-raw-link').addEventListener('click', (e) => {
-      const method = document.getElementById('api-method').value;
-      const urlVal = document.getElementById('api-url').value.trim() || '/api/tasks';
-      const normalizedUrl = urlVal.startsWith('/') ? urlVal : `/${urlVal}`;
-      if (method !== 'GET' && (!lastRawBlobUrl || lastRawMethod !== method || lastRawUrl !== normalizedUrl)) {
-        e.preventDefault();
-        executeApiRequest();
       }
     });
 
